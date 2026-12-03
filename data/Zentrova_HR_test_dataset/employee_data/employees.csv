@@ -1,0 +1,421 @@
+employee_id,full_name,work_email,country,office,department,designation,grade,manager_id,date_of_joining,employment_type,employment_status,work_arrangement
+ZT1001,Arvind Raghunathan,arvind.raghunathan@zentrova.example,India,Bengaluru,Finance and Legal,Chief Executive Officer,L8,,2014-06-02,Permanent,Confirmed,Hybrid
+ZT1002,Vikram Subramanian,vikram.subramanian@zentrova.example,India,Bengaluru,Engineering,Chief Technology Officer,L8,ZT1001,2014-08-18,Permanent,Confirmed,Hybrid
+ZT1003,Vishal Mishra,vishal.mishra@zentrova.example,India,Bengaluru,Data and AI,Principal Data Scientist,L5,ZT1222,2015-03-24,Permanent,Confirmed,Hybrid
+ZT1004,Aditya Nair,aditya.nair@zentrova.example,India,Bengaluru,Finance and Legal,"Manager, Finance",L5,ZT1009,2015-06-01,Permanent,Confirmed,Hybrid
+ZT1005,Neha Bhatia,neha.bhatia@zentrova.example,India,Bengaluru,Finance and Legal,Chief Financial Officer,L8,ZT1001,2015-09-01,Permanent,Confirmed,Hybrid
+ZT1006,Anjali Menon,anjali.menon@zentrova.example,India,Bengaluru,Engineering,"Senior Director, Delivery",L7,ZT1002,2015-11-23,Permanent,Confirmed,Hybrid
+ZT1007,Meera Krishnan,meera.krishnan@zentrova.example,India,Bengaluru,People Operations,Chief People Officer,L8,ZT1001,2016-03-14,Permanent,Confirmed,Hybrid
+ZT1008,Nandini Rao,nandini.rao@zentrova.example,India,Bengaluru,Product and Design,"Vice President, Product",L8,ZT1001,2017-01-16,Permanent,Confirmed,Hybrid
+ZT1009,Neha Kapoor,neha.kapoor@zentrova.example,India,Bengaluru,Finance and Legal,"Senior Manager, Legal",L6,ZT1005,2017-04-03,Permanent,Confirmed,Hybrid
+ZT1010,Karthik Iyer,karthik.iyer@zentrova.example,India,Bengaluru,Engineering,Principal Engineer,L5,ZT1360,2017-08-07,Permanent,Confirmed,Hybrid
+ZT1011,Aarav Rao,aarav.rao@zentrova.example,India,Bengaluru,Engineering,Engineering Manager,L5,ZT1016,2017-08-16,Permanent,Confirmed,Remote
+ZT1012,Komal Reddy,komal.reddy@zentrova.example,India,Bengaluru,Sales and Marketing,"Assistant Manager, Marketing",L4,ZT1058,2017-10-02,Permanent,Confirmed,Hybrid
+ZT1013,Meghna Krishnan,meghna.krishnan@zentrova.example,India,Bengaluru,Engineering,Lead Engineer,L4,ZT1360,2017-10-23,Permanent,Confirmed,Hybrid
+ZT1014,Neha Patil,neha.patil@zentrova.example,India,Bengaluru,Engineering,Engineering Manager,L5,ZT1016,2018-01-15,Permanent,Confirmed,Hybrid
+ZT1015,Sowmya Deshmukh,sowmya.deshmukh@zentrova.example,India,Bengaluru,Engineering,Lead Engineer,L4,ZT1244,2018-02-07,Permanent,Confirmed,Hybrid
+ZT1016,Divya Banerjee,divya.banerjee@zentrova.example,India,Ahmedabad,Engineering,Architect,L6,ZT1002,2018-02-14,Permanent,Confirmed,Hybrid
+ZT1017,Vivaan Shetty,vivaan.shetty@zentrova.example,India,Ahmedabad,Data and AI,Principal Data Scientist,L5,ZT1099,2018-02-16,Permanent,Confirmed,Hybrid
+ZT1018,Lakshmi Shetty,lakshmi.shetty@zentrova.example,India,Bengaluru,Customer Success and Support,"Manager, Customer Success",L5,ZT1022,2018-05-07,Permanent,Confirmed,Hybrid
+ZT1019,Rohan Deshpande,rohan.deshpande@zentrova.example,India,Bengaluru,People Operations,Head of HR India,L6,ZT1007,2018-05-21,Permanent,Confirmed,Hybrid
+ZT1020,Parth Singh,parth.singh@zentrova.example,India,Bengaluru,Engineering,Engineering Manager,L5,ZT1111,2018-05-28,Permanent,Confirmed,Hybrid
+ZT1021,Parth Deshmukh,parth.deshmukh@zentrova.example,India,Bengaluru,Customer Success and Support,"Team Lead, Support",L4,ZT1018,2018-06-12,Permanent,Serving notice,Hybrid
+ZT1022,Siddharth Jain,siddharth.jain@zentrova.example,India,Ahmedabad,Customer Success and Support,"Vice President, Customer Success",L8,ZT1001,2018-07-09,Permanent,Confirmed,Hybrid
+ZT1023,Vivaan Singh,vivaan.singh@zentrova.example,India,Ahmedabad,Sales and Marketing,"Assistant Manager, Marketing",L4,ZT1073,2018-07-09,Permanent,Confirmed,Hybrid
+ZT1024,Yash Desai,yash.desai@zentrova.example,India,Bengaluru,Customer Success and Support,"Team Lead, Support",L4,ZT1018,2018-08-10,Permanent,Confirmed,Hybrid
+ZT1025,Sowmya Pandya,sowmya.pandya@zentrova.example,India,Ahmedabad,Engineering,Lead Engineer,L4,ZT1288,2018-09-27,Permanent,Confirmed,Hybrid
+ZT1026,Siddharth Parmar,siddharth.parmar@zentrova.example,India,Bengaluru,Customer Success and Support,"Manager, Customer Success",L5,ZT1027,2018-10-09,Permanent,Confirmed,Hybrid
+ZT1027,Hetal Shah,hetal.shah@zentrova.example,India,Ahmedabad,Customer Success and Support,"Senior Manager, Customer Success",L6,ZT1022,2018-10-15,Permanent,Confirmed,Hybrid
+ZT1028,Aarav Kapoor,aarav.kapoor@zentrova.example,India,Bengaluru,Engineering,Lead Engineer,L4,ZT1361,2018-12-14,Permanent,Confirmed,Hybrid
+ZT1029,Neha Thakkar,neha.thakkar@zentrova.example,India,Bengaluru,Data and AI,Senior Data Engineer,L3,ZT1109,2019-02-11,Permanent,Serving notice,Hybrid
+ZT1030,Priya Narayanan,priya.narayanan@zentrova.example,India,Bengaluru,Engineering,Engineering Manager,L5,ZT1244,2019-02-11,Permanent,Confirmed,Hybrid
+ZT1031,Naveen Kapoor,naveen.kapoor@zentrova.example,India,Bengaluru,Engineering,Senior Software Engineer,L3,ZT1057,2019-02-25,Permanent,Confirmed,Hybrid
+ZT1032,Ankit Nair,ankit.nair@zentrova.example,India,Bengaluru,Engineering,Senior Software Engineer,L3,ZT1121,2019-03-19,Permanent,Confirmed,Hybrid
+ZT1033,Manish Patel,manish.patel@zentrova.example,India,Ahmedabad,Engineering,Senior Software Engineer,L3,ZT1111,2019-03-25,Fixed-term,Confirmed,Hybrid
+ZT1034,Ashwin Singh,ashwin.singh@zentrova.example,India,Bengaluru,Customer Success and Support,Senior Support Engineer,L3,ZT1027,2019-03-27,Permanent,Confirmed,Office-based
+ZT1035,Bhavna Gowda,bhavna.gowda@zentrova.example,India,Ahmedabad,Customer Success and Support,"Team Lead, Support",L4,ZT1279,2019-04-22,Permanent,Confirmed,Hybrid
+ZT1036,Rekha Joshi,rekha.joshi@zentrova.example,India,Ahmedabad,Engineering,Senior Software Engineer,L3,ZT1025,2019-05-22,Permanent,Confirmed,Hybrid
+ZT1037,Shruti Saxena,shruti.saxena@zentrova.example,India,Ahmedabad,Engineering,Senior Software Engineer,L3,ZT1068,2019-05-27,Permanent,Confirmed,Hybrid
+ZT1038,Jignesh Patel,jignesh.patel@zentrova.example,India,Ahmedabad,Finance and Legal,"Manager, Finance",L5,ZT1005,2019-06-03,Permanent,Confirmed,Hybrid
+ZT1039,Manish Nair,manish.nair@zentrova.example,India,Bengaluru,IT and Security,"Lead, IT Operations",L4,ZT1001,2019-06-06,Permanent,Confirmed,Hybrid
+ZT1040,Arjun Hegde,arjun.hegde@zentrova.example,India,Ahmedabad,Engineering,Senior Software Engineer,L3,ZT1195,2019-06-10,Permanent,Confirmed,Hybrid
+ZT1041,Divya Kapoor,divya.kapoor@zentrova.example,India,Ahmedabad,Sales and Marketing,"Assistant Manager, Marketing",L4,ZT1080,2019-06-18,Permanent,Confirmed,Hybrid
+ZT1042,Suresh Thakkar,suresh.thakkar@zentrova.example,India,Bengaluru,IT and Security,Senior Security Engineer,L3,ZT1039,2019-07-29,Permanent,Confirmed,Office-based
+ZT1043,Chirag Patel,chirag.patel@zentrova.example,India,Ahmedabad,Sales and Marketing,Account Manager,L3,ZT1073,2019-08-12,Permanent,Confirmed,Hybrid
+ZT1044,Girish Chauhan,girish.chauhan@zentrova.example,India,Bengaluru,Sales and Marketing,Account Manager,L3,ZT1073,2019-09-09,Permanent,Confirmed,Hybrid
+ZT1045,Naveen Gowda,naveen.gowda@zentrova.example,India,Ahmedabad,Data and AI,Senior Data Engineer,L3,ZT1017,2019-10-25,Permanent,Confirmed,Hybrid
+ZT1046,Neha Deshmukh,neha.deshmukh@zentrova.example,India,Bengaluru,Engineering,Architect,L6,ZT1098,2019-12-16,Permanent,Confirmed,Hybrid
+ZT1047,Harsh Kapoor,harsh.kapoor@zentrova.example,India,Bengaluru,People Operations,HR Business Partner,L3,ZT1019,2020-01-03,Permanent,Confirmed,Hybrid
+ZT1048,Nidhi Trivedi,nidhi.trivedi@zentrova.example,India,Ahmedabad,Engineering,Lead Engineer,L4,ZT1046,2020-01-20,Permanent,Confirmed,Hybrid
+ZT1049,Sowmya Malhotra,sowmya.malhotra@zentrova.example,India,Ahmedabad,Engineering,Senior Software Engineer,L3,ZT1295,2020-03-31,Permanent,Confirmed,Hybrid
+ZT1050,Oliver Hastings,oliver.hastings@zentrova.example,United Kingdom,London,Sales and Marketing,Chief Revenue Officer,L8,ZT1001,2020-04-06,Permanent,Confirmed,Hybrid
+ZT1051,Meghna Chauhan,meghna.chauhan@zentrova.example,India,Bengaluru,Engineering,Senior Software Engineer,L3,ZT1025,2020-04-10,Permanent,Confirmed,Hybrid
+ZT1052,Siddharth Pandya,siddharth.pandya@zentrova.example,India,Bengaluru,Sales and Marketing,Account Manager,L3,ZT1080,2020-05-12,Permanent,Confirmed,Hybrid
+ZT1053,Karthik Naidu,karthik.naidu@zentrova.example,India,Bengaluru,Data and AI,Senior Data Engineer,L3,ZT1164,2020-05-25,Permanent,Confirmed,Hybrid
+ZT1054,Naveen Gupta,naveen.gupta@zentrova.example,India,Bengaluru,Engineering,Architect,L6,ZT1244,2020-06-08,Permanent,Confirmed,Hybrid
+ZT1055,Riya Das,riya.das@zentrova.example,India,Bengaluru,Data and AI,Lead Data Scientist,L4,ZT1017,2020-06-18,Permanent,Confirmed,Hybrid
+ZT1056,Samuel Hall,samuel.hall@zentrova.example,United Kingdom,London,Engineering,Lead Engineer,L4,ZT1065,2020-07-08,Permanent,Confirmed,Hybrid
+ZT1057,Rekha Hegde,rekha.hegde@zentrova.example,India,Ahmedabad,Engineering,Lead Engineer,L4,ZT1244,2020-07-13,Permanent,Confirmed,Hybrid
+ZT1058,Aarav Joshi,aarav.joshi@zentrova.example,India,Bengaluru,Sales and Marketing,"Manager, Sales",L5,ZT1163,2020-07-14,Permanent,Confirmed,Remote
+ZT1059,Chirag Bhatt,chirag.bhatt@zentrova.example,India,Bengaluru,Engineering,Senior Software Engineer,L3,ZT1046,2020-07-28,Permanent,Confirmed,Hybrid
+ZT1060,Hetal Gowda,hetal.gowda@zentrova.example,India,Ahmedabad,Engineering,Architect,L6,ZT1244,2020-09-07,Permanent,Confirmed,Hybrid
+ZT1061,Gaurav Sharma,gaurav.sharma@zentrova.example,India,Bengaluru,Engineering,Senior Software Engineer,L3,ZT1195,2020-09-08,Permanent,Confirmed,Hybrid
+ZT1062,Ganesh Shetty,ganesh.shetty@zentrova.example,India,Bengaluru,Data and AI,Senior Data Engineer,L3,ZT1157,2020-09-09,Permanent,Confirmed,Hybrid
+ZT1063,Nikhil Mishra,nikhil.mishra@zentrova.example,India,Bengaluru,Data and AI,Senior Data Engineer,L3,ZT1099,2020-09-21,Permanent,Confirmed,Hybrid
+ZT1064,Neha Agarwal,neha.agarwal@zentrova.example,India,Bengaluru,Data and AI,Senior Data Engineer,L3,ZT1157,2020-10-05,Permanent,Confirmed,Hybrid
+ZT1065,Olivia Kowalski,olivia.kowalski@zentrova.example,United Kingdom,London,Engineering,Director of Engineering,L7,ZT1002,2020-10-16,Permanent,Confirmed,Hybrid
+ZT1066,Daniel Okafor,daniel.okafor@zentrova.example,United Kingdom,London,IT and Security,Chief Information Security Officer,L8,ZT1001,2020-11-02,Permanent,Confirmed,Hybrid
+ZT1067,Sophie Murphy,sophie.murphy@zentrova.example,United Kingdom,London,Engineering,Engineering Manager,L5,ZT1065,2020-11-06,Permanent,Confirmed,Hybrid
+ZT1068,Pallavi Das,pallavi.das@zentrova.example,India,Bengaluru,Engineering,Lead Engineer,L4,ZT1087,2020-11-24,Permanent,Confirmed,Hybrid
+ZT1069,Meghna Parmar,meghna.parmar@zentrova.example,India,Bengaluru,Engineering,Senior Software Engineer,L3,ZT1285,2020-12-10,Permanent,Confirmed,Hybrid
+ZT1070,Siddharth Joshi,siddharth.joshi@zentrova.example,India,Bengaluru,Sales and Marketing,Account Manager,L3,ZT1125,2020-12-17,Permanent,Confirmed,Hybrid
+ZT1071,Manish Bhatt,manish.bhatt@zentrova.example,India,Bengaluru,Sales and Marketing,Account Manager,L3,ZT1309,2021-01-01,Permanent,Confirmed,Hybrid
+ZT1072,Ananya Nair,ananya.nair@zentrova.example,India,Bengaluru,Engineering,Lead Engineer,L4,ZT1098,2021-01-13,Permanent,Confirmed,Hybrid
+ZT1073,Krupa Agarwal,krupa.agarwal@zentrova.example,India,Ahmedabad,Sales and Marketing,"Manager, Sales",L5,ZT1163,2021-01-25,Permanent,Confirmed,Hybrid
+ZT1074,Daniel O'Connor,daniel.oconnor@zentrova.example,United Kingdom,London,Data and AI,Senior Data Engineer,L3,ZT1112,2021-02-01,Permanent,Confirmed,Hybrid
+ZT1075,Aditi Mukherjee,aditi.mukherjee@zentrova.example,India,Bengaluru,Data and AI,Senior Data Engineer,L3,ZT1094,2021-02-15,Permanent,Confirmed,Hybrid
+ZT1076,Ananya Reddy,ananya.reddy@zentrova.example,India,Ahmedabad,Engineering,Senior Software Engineer,L3,ZT1054,2021-02-15,Permanent,Confirmed,Hybrid
+ZT1077,Jack Davies,jack.davies@zentrova.example,United Kingdom,London,Engineering,Senior Software Engineer,L3,ZT1056,2021-02-19,Permanent,Confirmed,Hybrid
+ZT1078,Krupa Deshmukh,krupa.deshmukh@zentrova.example,India,Bengaluru,Finance and Legal,Senior Accountant,L3,ZT1038,2021-03-08,Permanent,Confirmed,Hybrid
+ZT1079,Anusha Mehta,anusha.mehta@zentrova.example,India,Bengaluru,Engineering,Senior Software Engineer,L3,ZT1205,2021-03-29,Permanent,Confirmed,Hybrid
+ZT1080,Kunal Das,kunal.das@zentrova.example,India,Ahmedabad,Sales and Marketing,"Manager, Sales",L5,ZT1050,2021-04-02,Permanent,Confirmed,Hybrid
+ZT1081,Oliver Smith,oliver.smith@zentrova.example,United Kingdom,London,Engineering,Senior Software Engineer,L3,ZT1173,2021-04-05,Permanent,Confirmed,Hybrid
+ZT1082,Payal Mukherjee,payal.mukherjee@zentrova.example,India,Ahmedabad,Engineering,Engineering Manager,L5,ZT1054,2021-04-07,Permanent,Confirmed,Hybrid
+ZT1083,James Davies,james.davies@zentrova.example,United Kingdom,London,Engineering,Senior Software Engineer,L3,ZT1056,2021-04-16,Permanent,Confirmed,Hybrid
+ZT1084,Ganesh Patil,ganesh.patil@zentrova.example,India,Bengaluru,Engineering,Senior Software Engineer,L3,ZT1117,2021-04-19,Permanent,Confirmed,Hybrid
+ZT1085,Mihir Das,mihir.das@zentrova.example,India,Ahmedabad,Engineering,Lead Engineer,L4,ZT1288,2021-05-03,Permanent,Confirmed,Hybrid
+ZT1086,Harsh Jain,harsh.jain@zentrova.example,India,Ahmedabad,Product and Design,"Senior Manager, Product",L6,ZT1008,2021-05-17,Permanent,Confirmed,Hybrid
+ZT1087,Deepa Parmar,deepa.parmar@zentrova.example,India,Bengaluru,Engineering,Engineering Manager,L5,ZT1111,2021-05-28,Permanent,Confirmed,Hybrid
+ZT1088,Deepa Gupta,deepa.gupta@zentrova.example,India,Ahmedabad,Engineering,Lead Engineer,L4,ZT1361,2021-06-03,Permanent,Confirmed,Hybrid
+ZT1089,Gaurav Gupta,gaurav.gupta@zentrova.example,India,Ahmedabad,Engineering,Senior Software Engineer,L3,ZT1057,2021-06-14,Permanent,Confirmed,Hybrid
+ZT1090,Harry Smith,harry.smith@zentrova.example,United Kingdom,London,Engineering,Lead Engineer,L4,ZT1173,2021-06-21,Permanent,Confirmed,Hybrid
+ZT1091,Varun Shah,varun.shah@zentrova.example,India,Ahmedabad,Engineering,Lead Engineer,L4,ZT1236,2021-06-24,Permanent,Confirmed,Hybrid
+ZT1092,Grace Hughes,grace.hughes@zentrova.example,United Kingdom,London,Engineering,Senior Software Engineer,L3,ZT1169,2021-07-28,Permanent,Confirmed,Hybrid
+ZT1093,Suresh Pillai,suresh.pillai@zentrova.example,India,Ahmedabad,Product and Design,Principal Product Manager,L5,ZT1086,2021-08-06,Permanent,Confirmed,Hybrid
+ZT1094,Ananya Patil,ananya.patil@zentrova.example,India,Bengaluru,Data and AI,Lead Data Scientist,L4,ZT1222,2021-08-09,Permanent,Confirmed,Hybrid
+ZT1095,Priya Smith,priya.smith@zentrova.example,United Kingdom,London,Sales and Marketing,Account Manager,L3,ZT1163,2021-08-24,Permanent,Confirmed,Hybrid
+ZT1096,Charlotte Whitfield,charlotte.whitfield@zentrova.example,United Kingdom,London,People Operations,HR Business Partner,L4,ZT1019,2021-09-13,Permanent,Confirmed,Hybrid
+ZT1097,Aditya Sharma,aditya.sharma@zentrova.example,India,Bengaluru,Engineering,Senior Software Engineer,L3,ZT1289,2021-09-20,Permanent,Confirmed,Hybrid
+ZT1098,Tanvi Pandya,tanvi.pandya@zentrova.example,India,Bengaluru,Engineering,Director of Engineering,L7,ZT1002,2021-09-28,Permanent,Confirmed,Hybrid
+ZT1099,Nidhi Shah,nidhi.shah@zentrova.example,India,Ahmedabad,Data and AI,Data Architect,L6,ZT1106,2021-10-04,Permanent,Confirmed,Hybrid
+ZT1100,Harry Roberts,harry.roberts@zentrova.example,United Kingdom,London,Engineering,Senior Software Engineer,L3,ZT1056,2021-10-11,Permanent,Confirmed,Hybrid
+ZT1101,Megan Patel,megan.patel@zentrova.example,United Kingdom,London,Engineering,Senior Software Engineer,L3,ZT1173,2021-10-13,Permanent,Confirmed,Hybrid
+ZT1102,Rohan Malhotra,rohan.malhotra@zentrova.example,India,Bengaluru,Engineering,Senior Software Engineer,L3,ZT1285,2021-11-29,Permanent,Confirmed,Hybrid
+ZT1103,Parth Mukherjee,parth.mukherjee@zentrova.example,India,Bengaluru,Engineering,Engineering Manager,L5,ZT1046,2022-01-17,Permanent,Confirmed,Hybrid
+ZT1104,Bhavna Chauhan,bhavna.chauhan@zentrova.example,India,Bengaluru,Engineering,Senior Software Engineer,L3,ZT1057,2022-01-26,Permanent,Confirmed,Hybrid
+ZT1105,Nidhi Gupta,nidhi.gupta@zentrova.example,India,Bengaluru,IT and Security,IT Support Associate,L1,ZT1039,2022-02-02,Permanent,Confirmed,Office-based
+ZT1106,Ayesha Farouk,ayesha.farouk@zentrova.example,United Arab Emirates,Dubai,Data and AI,"Vice President, Data and AI",L8,ZT1001,2022-02-07,Permanent,Confirmed,Hybrid
+ZT1107,Meghna Reddy,meghna.reddy@zentrova.example,India,Bengaluru,Engineering,Associate Engineer,L1,ZT1302,2022-02-07,Permanent,Confirmed,Hybrid
+ZT1108,Olivia Smith,olivia.smith@zentrova.example,United Kingdom,London,Engineering,Senior Software Engineer,L3,ZT1090,2022-02-15,Permanent,Confirmed,Hybrid
+ZT1109,Tanvi Pillai,tanvi.pillai@zentrova.example,India,Bengaluru,Data and AI,Lead Data Scientist,L4,ZT1003,2022-02-25,Permanent,Confirmed,Hybrid
+ZT1110,James Patel,james.patel@zentrova.example,United Kingdom,London,Engineering,Software Engineer,L2,ZT1173,2022-02-28,Permanent,Confirmed,Hybrid
+ZT1111,Aditya Krishnan,aditya.krishnan@zentrova.example,India,Bengaluru,Engineering,Architect,L6,ZT1244,2022-03-08,Permanent,Confirmed,Hybrid
+ZT1112,Imran Clarke,imran.clarke@zentrova.example,United Kingdom,London,Data and AI,Lead Data Scientist,L4,ZT1017,2022-03-08,Permanent,Confirmed,Hybrid
+ZT1113,Suresh Gupta,suresh.gupta@zentrova.example,India,Ahmedabad,Engineering,Software Engineer,L2,ZT1117,2022-03-09,Permanent,Confirmed,Hybrid
+ZT1114,Ganesh Saxena,ganesh.saxena@zentrova.example,India,Bengaluru,Sales and Marketing,Senior Sales Executive,L2,ZT1023,2022-03-16,Permanent,Serving notice,Hybrid
+ZT1115,Priya Menon,priya.menon@zentrova.example,India,Bengaluru,Engineering,Software Engineer,L2,ZT1205,2022-03-28,Permanent,Confirmed,Hybrid
+ZT1116,Karthik Patel,karthik.patel@zentrova.example,India,Bengaluru,Product and Design,Product Analyst,L2,ZT1152,2022-04-04,Permanent,Confirmed,Hybrid
+ZT1117,Swati Bhatt,swati.bhatt@zentrova.example,India,Bengaluru,Engineering,Lead Engineer,L4,ZT1360,2022-04-04,Permanent,Confirmed,Remote
+ZT1118,Nidhi Pillai,nidhi.pillai@zentrova.example,India,Bengaluru,Engineering,Software Engineer,L2,ZT1292,2022-04-12,Permanent,Confirmed,Remote
+ZT1119,Mihir Mehta,mihir.mehta@zentrova.example,India,Ahmedabad,Engineering,Software Engineer,L2,ZT1195,2022-04-15,Permanent,Confirmed,Hybrid
+ZT1120,Imran Al Suwaidi,imran.al.suwaidi@zentrova.example,United Arab Emirates,Dubai,Customer Success and Support,"Manager, Customer Success",L5,ZT1027,2022-04-18,Permanent,Confirmed,Hybrid
+ZT1121,Manish Reddy,manish.reddy@zentrova.example,India,Bengaluru,Engineering,Engineering Manager,L5,ZT1098,2022-04-19,Permanent,Confirmed,Hybrid
+ZT1122,Pooja Malhotra,pooja.malhotra@zentrova.example,India,Bengaluru,Engineering,Senior Software Engineer,L3,ZT1328,2022-04-19,Permanent,Confirmed,Remote
+ZT1123,Angelo Hussain,angelo.hussain@zentrova.example,United Arab Emirates,Dubai,Sales and Marketing,Sales Executive,L1,ZT1395,2022-04-25,Permanent,Confirmed,Hybrid
+ZT1124,Maria Farouk,maria.farouk@zentrova.example,United Arab Emirates,Dubai,Engineering,Senior Software Engineer,L3,ZT1341,2022-04-25,Permanent,Confirmed,Hybrid
+ZT1125,Ananya Gowda,ananya.gowda@zentrova.example,India,Ahmedabad,Sales and Marketing,"Assistant Manager, Marketing",L4,ZT1073,2022-05-13,Permanent,Confirmed,Hybrid
+ZT1126,Payal Gowda,payal.gowda@zentrova.example,India,Bengaluru,Customer Success and Support,Support Associate,L1,ZT1024,2022-05-16,Permanent,Confirmed,Office-based
+ZT1127,Fatima Al Mansoori,fatima.al.mansoori@zentrova.example,United Arab Emirates,Dubai,People Operations,"HR Manager, UAE",L5,ZT1019,2022-06-01,Permanent,Confirmed,Hybrid
+ZT1128,Ankit Parmar,ankit.parmar@zentrova.example,India,Bengaluru,Finance and Legal,Finance Executive,L1,ZT1001,2022-06-13,Permanent,Confirmed,Hybrid
+ZT1129,Mihir Mukherjee,mihir.mukherjee@zentrova.example,India,Bengaluru,Data and AI,Senior Data Engineer,L3,ZT1055,2022-06-13,Permanent,Confirmed,Hybrid
+ZT1130,Meghna Gupta,meghna.gupta@zentrova.example,India,Ahmedabad,Engineering,Software Engineer,L2,ZT1088,2022-06-14,Permanent,Confirmed,Remote
+ZT1131,Riya Mukherjee,riya.mukherjee@zentrova.example,India,Bengaluru,Data and AI,Associate Data Analyst,L1,ZT1164,2022-06-29,Permanent,Confirmed,Hybrid
+ZT1132,Manish Malhotra,manish.malhotra@zentrova.example,India,Ahmedabad,People Operations,HR Executive,L1,ZT1096,2022-07-08,Permanent,Confirmed,Hybrid
+ZT1133,Olivia Ahmed,olivia.ahmed@zentrova.example,United Kingdom,London,Sales and Marketing,Sales Executive,L1,ZT1379,2022-07-13,Permanent,Confirmed,Hybrid
+ZT1134,Arjun Banerjee,arjun.banerjee@zentrova.example,India,Bengaluru,Customer Success and Support,Support Engineer,L2,ZT1018,2022-07-21,Permanent,Confirmed,Office-based
+ZT1135,William Hall,william.hall@zentrova.example,United Kingdom,London,Engineering,Associate Engineer,L1,ZT1056,2022-08-01,Permanent,Confirmed,Hybrid
+ZT1136,Harsh Pandya,harsh.pandya@zentrova.example,India,Bengaluru,Engineering,Associate Engineer,L1,ZT1195,2022-08-04,Permanent,Confirmed,Hybrid
+ZT1137,Wei Davies,wei.davies@zentrova.example,United Kingdom,London,Engineering,Associate Engineer,L1,ZT1090,2022-08-05,Permanent,Confirmed,Hybrid
+ZT1138,Priya Brown,priya.brown@zentrova.example,United Kingdom,London,Data and AI,Data Engineer,L2,ZT1112,2022-08-16,Permanent,Confirmed,Hybrid
+ZT1139,Ramesh Mehta,ramesh.mehta@zentrova.example,India,Ahmedabad,Engineering,Associate Engineer,L1,ZT1377,2022-09-01,Permanent,Confirmed,Hybrid
+ZT1140,Ramesh Malhotra,ramesh.malhotra@zentrova.example,India,Bengaluru,Customer Success and Support,Support Associate,L1,ZT1417,2022-09-05,Permanent,Confirmed,Office-based
+ZT1141,Swati Deshmukh,swati.deshmukh@zentrova.example,India,Bengaluru,Data and AI,Data Engineer,L2,ZT1157,2022-09-05,Permanent,Confirmed,Hybrid
+ZT1142,Mihir Banerjee,mihir.banerjee@zentrova.example,India,Bengaluru,Data and AI,Data Engineer,L2,ZT1055,2022-09-12,Permanent,Confirmed,Hybrid
+ZT1143,Priya Banerjee,priya.banerjee@zentrova.example,India,Ahmedabad,Finance and Legal,Finance Executive,L1,ZT1001,2022-09-21,Permanent,Confirmed,Hybrid
+ZT1144,Shruti Gowda,shruti.gowda@zentrova.example,India,Bengaluru,Customer Success and Support,Support Engineer,L2,ZT1026,2022-09-21,Permanent,Confirmed,Office-based
+ZT1145,Hassan Siddiqui,hassan.siddiqui@zentrova.example,United Arab Emirates,Dubai,Engineering,Engineering Manager,L5,ZT1006,2022-09-26,Permanent,Serving notice,Hybrid
+ZT1146,Hetal Rao,hetal.rao@zentrova.example,India,Ahmedabad,Engineering,Software Engineer,L2,ZT1285,2022-09-28,Permanent,Confirmed,Hybrid
+ZT1147,Ganesh Kulkarni,ganesh.kulkarni@zentrova.example,India,Ahmedabad,Engineering,Senior Software Engineer,L3,ZT1195,2022-10-03,Permanent,Confirmed,Hybrid
+ZT1148,Shruti Kulkarni,shruti.kulkarni@zentrova.example,India,Ahmedabad,Data and AI,Data Engineer,L2,ZT1164,2022-10-10,Permanent,Confirmed,Hybrid
+ZT1149,Swati Shetty,swati.shetty@zentrova.example,India,Ahmedabad,Finance and Legal,Senior Accountant,L3,ZT1038,2022-10-14,Permanent,Confirmed,Remote
+ZT1150,Isha Deshmukh,isha.deshmukh@zentrova.example,India,Ahmedabad,Data and AI,Associate Data Analyst,L1,ZT1291,2022-10-24,Permanent,Confirmed,Hybrid
+ZT1151,Parth Nair,parth.nair@zentrova.example,India,Ahmedabad,Engineering,Lead Engineer,L4,ZT1366,2022-10-31,Permanent,Confirmed,Hybrid
+ZT1152,Payal Das,payal.das@zentrova.example,India,Ahmedabad,Product and Design,Principal Product Manager,L5,ZT1086,2022-10-31,Permanent,Confirmed,Hybrid
+ZT1153,Parth Malhotra,parth.malhotra@zentrova.example,India,Bengaluru,Customer Success and Support,Support Engineer,L2,ZT1026,2022-11-03,Permanent,Confirmed,Office-based
+ZT1154,Sneha Mehta,sneha.mehta@zentrova.example,India,Ahmedabad,Engineering,Software Engineer,L2,ZT1361,2022-11-07,Permanent,Confirmed,Hybrid
+ZT1155,Mihir Patel,mihir.patel@zentrova.example,India,Ahmedabad,Engineering,Software Engineer,L2,ZT1151,2022-11-08,Permanent,Confirmed,Hybrid
+ZT1156,Pranav Iyer,pranav.iyer@zentrova.example,India,Ahmedabad,Data and AI,Senior Data Engineer,L3,ZT1164,2022-11-16,Fixed-term,Confirmed,Hybrid
+ZT1157,Jay Mukherjee,jay.mukherjee@zentrova.example,India,Bengaluru,Data and AI,Lead Data Scientist,L4,ZT1017,2022-11-17,Permanent,Confirmed,Remote
+ZT1158,Amelia Smith,amelia.smith@zentrova.example,United Kingdom,London,Customer Success and Support,"Manager, Customer Success",L5,ZT1022,2022-11-25,Permanent,Confirmed,Hybrid
+ZT1159,Imran Davies,imran.davies@zentrova.example,United Kingdom,London,Engineering,Software Engineer,L2,ZT1169,2022-12-06,Permanent,Confirmed,Hybrid
+ZT1160,Payal Krishnan,payal.krishnan@zentrova.example,India,Bengaluru,Engineering,Senior Software Engineer,L3,ZT1082,2022-12-07,Permanent,Confirmed,Hybrid
+ZT1161,Hassan Al Suwaidi,hassan.al.suwaidi@zentrova.example,United Arab Emirates,Dubai,IT and Security,IT Support Associate,L1,ZT1039,2022-12-12,Permanent,Confirmed,Office-based
+ZT1162,Oliver Williams,oliver.williams@zentrova.example,United Kingdom,London,Finance and Legal,Finance Executive,L1,ZT1001,2022-12-12,Permanent,Confirmed,Hybrid
+ZT1163,Jack Evans,jack.evans@zentrova.example,United Kingdom,London,Sales and Marketing,"Senior Manager, Sales",L6,ZT1050,2022-12-19,Permanent,Confirmed,Hybrid
+ZT1164,Deepa Nair,deepa.nair@zentrova.example,India,Ahmedabad,Data and AI,Lead Data Scientist,L4,ZT1099,2022-12-23,Permanent,Confirmed,Hybrid
+ZT1165,Karthik Tiwari,karthik.tiwari@zentrova.example,India,Bengaluru,Engineering,Senior Software Engineer,L3,ZT1046,2022-12-29,Permanent,Confirmed,Hybrid
+ZT1166,Pranav Menon,pranav.menon@zentrova.example,India,Ahmedabad,Engineering,Software Engineer,L2,ZT1030,2023-01-03,Permanent,Confirmed,Hybrid
+ZT1167,Sowmya Kapoor,sowmya.kapoor@zentrova.example,India,Ahmedabad,Engineering,Senior Software Engineer,L3,ZT1020,2023-01-05,Permanent,Confirmed,Hybrid
+ZT1168,Aditya Tiwari,aditya.tiwari@zentrova.example,India,Bengaluru,Customer Success and Support,Support Engineer,L2,ZT1021,2023-01-06,Permanent,Confirmed,Office-based
+ZT1169,Daniel Evans,daniel.evans@zentrova.example,United Kingdom,London,Engineering,Lead Engineer,L4,ZT1173,2023-01-11,Permanent,Confirmed,Hybrid
+ZT1170,Vivaan Bhatt,vivaan.bhatt@zentrova.example,India,Bengaluru,Product and Design,Associate Designer,L1,ZT1346,2023-01-16,Permanent,Confirmed,Hybrid
+ZT1171,Diya Kapoor,diya.kapoor@zentrova.example,India,Bengaluru,Engineering,Software Engineer,L2,ZT1251,2023-01-17,Fixed-term,Confirmed,Hybrid
+ZT1172,William Clarke,william.clarke@zentrova.example,United Kingdom,London,Engineering,Associate Engineer,L1,ZT1169,2023-01-25,Permanent,Confirmed,Hybrid
+ZT1173,Grace Hall,grace.hall@zentrova.example,United Kingdom,London,Engineering,Engineering Manager,L5,ZT1065,2023-01-26,Permanent,Confirmed,Hybrid
+ZT1174,Suresh Joshi,suresh.joshi@zentrova.example,India,Bengaluru,Sales and Marketing,Account Manager,L3,ZT1058,2023-01-27,Permanent,Confirmed,Hybrid
+ZT1175,Kavya Kulkarni,kavya.kulkarni@zentrova.example,India,Bengaluru,Customer Success and Support,Support Engineer,L2,ZT1018,2023-02-02,Permanent,Confirmed,Office-based
+ZT1176,Komal Verma,komal.verma@zentrova.example,India,Ahmedabad,Engineering,Associate Engineer,L1,ZT1195,2023-02-03,Permanent,Confirmed,Hybrid
+ZT1177,Priya Gowda,priya.gowda@zentrova.example,India,Ahmedabad,Customer Success and Support,Support Engineer,L2,ZT1026,2023-02-13,Permanent,Confirmed,Office-based
+ZT1178,Harsh Gupta,harsh.gupta@zentrova.example,India,Bengaluru,Engineering,Software Engineer,L2,ZT1285,2023-02-16,Permanent,Confirmed,Remote
+ZT1179,Isha Joshi,isha.joshi@zentrova.example,India,Bengaluru,Engineering,Associate Engineer,L1,ZT1151,2023-02-17,Permanent,Confirmed,Hybrid
+ZT1180,Aarav Sharma,aarav.sharma@zentrova.example,India,Bengaluru,Customer Success and Support,Support Associate,L1,ZT1358,2023-02-27,Permanent,Confirmed,Office-based
+ZT1181,Zara Davies,zara.davies@zentrova.example,United Kingdom,London,Product and Design,Associate Designer,L1,ZT1346,2023-03-09,Permanent,Confirmed,Hybrid
+ZT1182,Karthik Kulkarni,karthik.kulkarni@zentrova.example,India,Bengaluru,Data and AI,Senior Data Engineer,L3,ZT1164,2023-03-13,Permanent,Confirmed,Hybrid
+ZT1183,Angelo Cruz,angelo.cruz@zentrova.example,United Arab Emirates,Dubai,Data and AI,Associate Data Analyst,L1,ZT1409,2023-03-15,Permanent,Confirmed,Hybrid
+ZT1184,Deepak Agarwal,deepak.agarwal@zentrova.example,India,Ahmedabad,Engineering,Associate Engineer,L1,ZT1377,2023-03-17,Permanent,Confirmed,Hybrid
+ZT1185,Sophie Wright,sophie.wright@zentrova.example,United Kingdom,London,Customer Success and Support,"Team Lead, Support",L4,ZT1158,2023-03-21,Permanent,Confirmed,Hybrid
+ZT1186,Khalid Cruz,khalid.cruz@zentrova.example,United Arab Emirates,Dubai,Engineering,Software Engineer,L2,ZT1305,2023-03-22,Permanent,Confirmed,Hybrid
+ZT1187,Arjun Nair,arjun.nair@zentrova.example,India,Ahmedabad,Engineering,Associate Engineer,L1,ZT1068,2023-03-24,Permanent,Confirmed,Hybrid
+ZT1188,Grace Campbell,grace.campbell@zentrova.example,United Kingdom,London,Data and AI,Data Engineer,L2,ZT1112,2023-04-04,Permanent,Confirmed,Hybrid
+ZT1189,Sowmya Banerjee,sowmya.banerjee@zentrova.example,India,Ahmedabad,Engineering,Software Engineer,L2,ZT1068,2023-04-05,Permanent,Confirmed,Hybrid
+ZT1190,Ramesh Saxena,ramesh.saxena@zentrova.example,India,Bengaluru,Engineering,Associate Engineer,L1,ZT1195,2023-04-07,Permanent,Confirmed,Hybrid
+ZT1191,Harsh Naidu,harsh.naidu@zentrova.example,India,Bengaluru,Engineering,Lead Engineer,L4,ZT1054,2023-04-12,Permanent,Confirmed,Hybrid
+ZT1192,Grace Cruz,grace.cruz@zentrova.example,United Arab Emirates,Dubai,Engineering,Senior Software Engineer,L3,ZT1388,2023-04-13,Permanent,Confirmed,Hybrid
+ZT1193,Sowmya Gowda,sowmya.gowda@zentrova.example,India,Bengaluru,Engineering,Software Engineer,L2,ZT1072,2023-04-17,Permanent,Confirmed,Hybrid
+ZT1194,Kunal Kulkarni,kunal.kulkarni@zentrova.example,India,Bengaluru,Engineering,Senior Software Engineer,L3,ZT1060,2023-04-24,Permanent,Confirmed,Hybrid
+ZT1195,Riya Gupta,riya.gupta@zentrova.example,India,Ahmedabad,Engineering,Lead Engineer,L4,ZT1295,2023-04-25,Permanent,Confirmed,Remote
+ZT1196,Rohan Pillai,rohan.pillai@zentrova.example,India,Bengaluru,Data and AI,Data Engineer,L2,ZT1109,2023-05-03,Permanent,Confirmed,Hybrid
+ZT1197,Hind Al Hashimi,hind.al.hashimi@zentrova.example,United Arab Emirates,Dubai,Engineering,Engineering Manager,L5,ZT1006,2023-05-15,Permanent,Confirmed,Hybrid
+ZT1198,Joseph Kowalski,joseph.kowalski@zentrova.example,United Kingdom,London,Engineering,Software Engineer,L2,ZT1067,2023-05-17,Permanent,Confirmed,Hybrid
+ZT1199,Mihir Tiwari,mihir.tiwari@zentrova.example,India,Bengaluru,Engineering,Senior Software Engineer,L3,ZT1048,2023-05-18,Permanent,Confirmed,Hybrid
+ZT1200,Divya Mukherjee,divya.mukherjee@zentrova.example,India,Ahmedabad,Engineering,Associate Engineer,L1,ZT1013,2023-05-25,Permanent,Confirmed,Hybrid
+ZT1201,Shruti Desai,shruti.desai@zentrova.example,India,Bengaluru,Engineering,Associate Engineer,L1,ZT1088,2023-05-26,Permanent,Confirmed,Hybrid
+ZT1202,Rashmi Chauhan,rashmi.chauhan@zentrova.example,India,Bengaluru,Product and Design,Product Analyst,L2,ZT1093,2023-05-30,Permanent,Confirmed,Hybrid
+ZT1203,Jay Rao,jay.rao@zentrova.example,India,Bengaluru,Engineering,Associate Engineer,L1,ZT1205,2023-06-01,Fixed-term,Confirmed,Hybrid
+ZT1204,Vivaan Das,vivaan.das@zentrova.example,India,Ahmedabad,Customer Success and Support,Support Associate,L1,ZT1035,2023-06-01,Permanent,Confirmed,Office-based
+ZT1205,Ashwin Pillai,ashwin.pillai@zentrova.example,India,Bengaluru,Engineering,Lead Engineer,L4,ZT1295,2023-06-05,Permanent,Confirmed,Hybrid
+ZT1206,Ganesh Parmar,ganesh.parmar@zentrova.example,India,Ahmedabad,Engineering,Senior Software Engineer,L3,ZT1016,2023-06-05,Permanent,Confirmed,Hybrid
+ZT1207,Kavya Kapoor,kavya.kapoor@zentrova.example,India,Bengaluru,Engineering,Software Engineer,L2,ZT1292,2023-06-05,Permanent,Confirmed,Hybrid
+ZT1208,Chirag Subramanian,chirag.subramanian@zentrova.example,India,Bengaluru,Sales and Marketing,Senior Sales Executive,L2,ZT1309,2023-06-06,Permanent,Confirmed,Hybrid
+ZT1209,Lakshmi Menon,lakshmi.menon@zentrova.example,India,Bengaluru,Engineering,Software Engineer,L2,ZT1121,2023-06-06,Permanent,Confirmed,Hybrid
+ZT1210,Karthik Hegde,karthik.hegde@zentrova.example,India,Bengaluru,Engineering,Software Engineer,L2,ZT1121,2023-06-09,Permanent,Confirmed,Hybrid
+ZT1211,Kunal Rao,kunal.rao@zentrova.example,India,Bengaluru,Engineering,Software Engineer,L2,ZT1295,2023-06-28,Permanent,Confirmed,Hybrid
+ZT1212,Ganesh Nair,ganesh.nair@zentrova.example,India,Bengaluru,Engineering,Software Engineer,L2,ZT1013,2023-06-30,Permanent,Confirmed,Hybrid
+ZT1213,Krupa Singh,krupa.singh@zentrova.example,India,Bengaluru,Engineering,Software Engineer,L2,ZT1014,2023-07-07,Permanent,Confirmed,Hybrid
+ZT1214,Payal Saxena,payal.saxena@zentrova.example,India,Bengaluru,Engineering,Senior Software Engineer,L3,ZT1117,2023-07-13,Permanent,Confirmed,Hybrid
+ZT1215,Tushar Shah,tushar.shah@zentrova.example,India,Ahmedabad,Engineering,Senior Software Engineer,L3,ZT1205,2023-07-14,Permanent,Confirmed,Hybrid
+ZT1216,Tanvi Patil,tanvi.patil@zentrova.example,India,Bengaluru,Engineering,Associate Engineer,L1,ZT1191,2023-07-17,Permanent,Confirmed,Hybrid
+ZT1217,Grace Haddad,grace.haddad@zentrova.example,United Arab Emirates,Dubai,Engineering,Senior Software Engineer,L3,ZT1388,2023-07-21,Permanent,Confirmed,Hybrid
+ZT1218,Varun Shetty,varun.shetty@zentrova.example,India,Bengaluru,Sales and Marketing,Account Manager,L3,ZT1309,2023-07-25,Permanent,Confirmed,Hybrid
+ZT1219,Komal Mehta,komal.mehta@zentrova.example,India,Ahmedabad,Data and AI,Associate Data Analyst,L1,ZT1109,2023-08-04,Permanent,Confirmed,Hybrid
+ZT1220,Neha Gupta,neha.gupta@zentrova.example,India,Bengaluru,Data and AI,Data Engineer,L2,ZT1109,2023-08-11,Permanent,Confirmed,Remote
+ZT1221,Thomas Hughes,thomas.hughes@zentrova.example,United Kingdom,London,Data and AI,Associate Data Analyst,L1,ZT1112,2023-08-28,Permanent,Confirmed,Hybrid
+ZT1222,Diya Reddy,diya.reddy@zentrova.example,India,Bengaluru,Data and AI,Data Architect,L6,ZT1106,2023-08-31,Permanent,Confirmed,Hybrid
+ZT1223,Sowmya Desai,sowmya.desai@zentrova.example,India,Bengaluru,Product and Design,Product Analyst,L2,ZT1152,2023-09-06,Permanent,Confirmed,Hybrid
+ZT1224,Hind Al Marzouqi,hind.al.marzouqi@zentrova.example,United Arab Emirates,Dubai,Product and Design,Principal Product Manager,L5,ZT1008,2023-09-18,Permanent,Confirmed,Hybrid
+ZT1225,Aditi Sharma,aditi.sharma@zentrova.example,India,Bengaluru,Product and Design,Product Analyst,L2,ZT1093,2023-09-29,Permanent,Confirmed,Hybrid
+ZT1226,Shreya Nair,shreya.nair@zentrova.example,India,Bengaluru,Finance and Legal,Senior Accountant,L3,ZT1038,2023-09-29,Permanent,Confirmed,Hybrid
+ZT1227,Arjun Mukherjee,arjun.mukherjee@zentrova.example,India,Bengaluru,Engineering,Software Engineer,L2,ZT1361,2023-10-06,Fixed-term,Confirmed,Hybrid
+ZT1228,Joseph Roberts,joseph.roberts@zentrova.example,United Kingdom,London,Customer Success and Support,Support Associate,L1,ZT1185,2023-10-10,Permanent,Confirmed,Office-based
+ZT1229,Nikhil Verma,nikhil.verma@zentrova.example,India,Bengaluru,Engineering,Software Engineer,L2,ZT1377,2023-10-16,Permanent,Confirmed,Hybrid
+ZT1230,Priya Clarke,priya.clarke@zentrova.example,United Kingdom,London,Engineering,Senior Software Engineer,L3,ZT1056,2023-10-23,Permanent,Confirmed,Hybrid
+ZT1231,Rajesh Santos,rajesh.santos@zentrova.example,United Arab Emirates,Dubai,Data and AI,Data Engineer,L2,ZT1409,2023-10-30,Permanent,Confirmed,Hybrid
+ZT1232,Grace Qureshi,grace.qureshi@zentrova.example,United Arab Emirates,Dubai,Engineering,Senior Software Engineer,L3,ZT1320,2023-12-11,Fixed-term,Serving notice,Hybrid
+ZT1233,Suresh Iyer,suresh.iyer@zentrova.example,India,Ahmedabad,Engineering,Senior Software Engineer,L3,ZT1046,2023-12-13,Permanent,Confirmed,Hybrid
+ZT1234,Naveen Mishra,naveen.mishra@zentrova.example,India,Bengaluru,Customer Success and Support,Senior Support Engineer,L3,ZT1358,2023-12-14,Permanent,Confirmed,Office-based
+ZT1235,Aarav Mehta,aarav.mehta@zentrova.example,India,Bengaluru,Engineering,Associate Engineer,L1,ZT1072,2023-12-20,Permanent,Confirmed,Hybrid
+ZT1236,Tanvi Nair,tanvi.nair@zentrova.example,India,Bengaluru,Engineering,Engineering Manager,L5,ZT1046,2023-12-20,Permanent,Confirmed,Hybrid
+ZT1237,James Ahmed,james.ahmed@zentrova.example,United Kingdom,London,Engineering,Software Engineer,L2,ZT1056,2023-12-21,Permanent,Confirmed,Remote
+ZT1238,Emily Stewart,emily.stewart@zentrova.example,United Kingdom,London,Engineering,Associate Engineer,L1,ZT1090,2024-01-01,Permanent,Confirmed,Hybrid
+ZT1239,Mariam Siddiqui,mariam.siddiqui@zentrova.example,United Arab Emirates,Dubai,Engineering,Lead Engineer,L4,ZT1197,2024-01-08,Permanent,Confirmed,Remote
+ZT1240,Pranav Nair,pranav.nair@zentrova.example,India,Bengaluru,Customer Success and Support,Support Engineer,L2,ZT1417,2024-01-08,Permanent,Confirmed,Office-based
+ZT1241,Shreya Mukherjee,shreya.mukherjee@zentrova.example,India,Ahmedabad,Engineering,Software Engineer,L2,ZT1376,2024-01-17,Permanent,Confirmed,Hybrid
+ZT1242,Salma Al Hashimi,salma.al.hashimi@zentrova.example,United Arab Emirates,Dubai,Data and AI,Data Engineer,L2,ZT1409,2024-01-18,Permanent,Confirmed,Hybrid
+ZT1243,Deepa Trivedi,deepa.trivedi@zentrova.example,India,Bengaluru,Engineering,Associate Engineer,L1,ZT1088,2024-01-25,Permanent,Confirmed,Hybrid
+ZT1244,Aarav Hegde,aarav.hegde@zentrova.example,India,Bengaluru,Engineering,Director of Engineering,L7,ZT1002,2024-02-02,Permanent,Confirmed,Remote
+ZT1245,Anusha Trivedi,anusha.trivedi@zentrova.example,India,Bengaluru,Customer Success and Support,Support Associate,L1,ZT1417,2024-02-02,Permanent,Confirmed,Office-based
+ZT1246,Riya Agarwal,riya.agarwal@zentrova.example,India,Bengaluru,Engineering,Associate Engineer,L1,ZT1205,2024-02-08,Permanent,Confirmed,Hybrid
+ZT1247,Karthik Agarwal,karthik.agarwal@zentrova.example,India,Ahmedabad,Data and AI,Associate Data Analyst,L1,ZT1164,2024-02-19,Permanent,Confirmed,Hybrid
+ZT1248,Shreya Deshmukh,shreya.deshmukh@zentrova.example,India,Bengaluru,Finance and Legal,Senior Accountant,L3,ZT1038,2024-02-28,Permanent,Confirmed,Hybrid
+ZT1249,Tushar Agarwal,tushar.agarwal@zentrova.example,India,Ahmedabad,Engineering,Software Engineer,L2,ZT1088,2024-02-29,Permanent,Confirmed,Hybrid
+ZT1250,Angelo Santos,angelo.santos@zentrova.example,United Arab Emirates,Dubai,Engineering,Software Engineer,L2,ZT1239,2024-03-04,Permanent,Confirmed,Hybrid
+ZT1251,Rashmi Mukherjee,rashmi.mukherjee@zentrova.example,India,Ahmedabad,Engineering,Engineering Manager,L5,ZT1002,2024-03-05,Permanent,Serving notice,Hybrid
+ZT1252,Suresh Das,suresh.das@zentrova.example,India,Bengaluru,Engineering,Software Engineer,L2,ZT1121,2024-03-11,Permanent,Confirmed,Hybrid
+ZT1253,Aditi Patel,aditi.patel@zentrova.example,India,Bengaluru,Engineering,Software Engineer,L2,ZT1285,2024-03-18,Permanent,Confirmed,Remote
+ZT1254,Mohammed Farouk,mohammed.farouk@zentrova.example,United Arab Emirates,Dubai,Customer Success and Support,Senior Support Engineer,L3,ZT1120,2024-03-21,Permanent,Confirmed,Office-based
+ZT1255,Anusha Singh,anusha.singh@zentrova.example,India,Ahmedabad,Customer Success and Support,Senior Support Engineer,L3,ZT1417,2024-03-25,Permanent,Confirmed,Office-based
+ZT1256,Gaurav Pillai,gaurav.pillai@zentrova.example,India,Bengaluru,Engineering,Software Engineer,L2,ZT1285,2024-03-25,Permanent,Confirmed,Hybrid
+ZT1257,Kwame Jones,kwame.jones@zentrova.example,United Kingdom,London,Product and Design,Product Analyst,L2,ZT1325,2024-03-25,Permanent,Confirmed,Hybrid
+ZT1258,Pooja Menon,pooja.menon@zentrova.example,India,Ahmedabad,Product and Design,Product Analyst,L2,ZT1152,2024-04-04,Permanent,Confirmed,Hybrid
+ZT1259,Bilal Cruz,bilal.cruz@zentrova.example,United Arab Emirates,Dubai,Engineering,Software Engineer,L2,ZT1341,2024-04-08,Permanent,Confirmed,Hybrid
+ZT1260,Sowmya Mehta,sowmya.mehta@zentrova.example,India,Bengaluru,Engineering,Senior Software Engineer,L3,ZT1011,2024-04-22,Permanent,Confirmed,Hybrid
+ZT1261,Ramesh Gupta,ramesh.gupta@zentrova.example,India,Bengaluru,Engineering,Associate Engineer,L1,ZT1072,2024-04-26,Permanent,Confirmed,Hybrid
+ZT1262,Sana Nasser,sana.nasser@zentrova.example,United Arab Emirates,Dubai,Engineering,Senior Software Engineer,L3,ZT1320,2024-04-26,Permanent,Confirmed,Hybrid
+ZT1263,Lakshmi Sharma,lakshmi.sharma@zentrova.example,India,Bengaluru,People Operations,"Director, People",L7,ZT1007,2024-04-29,Permanent,Confirmed,Hybrid
+ZT1264,Daniel Brown,daniel.brown@zentrova.example,United Kingdom,London,Engineering,Associate Engineer,L1,ZT1056,2024-05-06,Permanent,Confirmed,Hybrid
+ZT1265,Neha Singh,neha.singh@zentrova.example,India,Bengaluru,Engineering,Software Engineer,L2,ZT1288,2024-05-20,Permanent,Confirmed,Hybrid
+ZT1266,Mihir Pandya,mihir.pandya@zentrova.example,India,Ahmedabad,Sales and Marketing,Sales Executive,L1,ZT1041,2024-05-24,Permanent,Confirmed,Hybrid
+ZT1267,Arjun Patil,arjun.patil@zentrova.example,India,Bengaluru,Engineering,Senior Software Engineer,L3,ZT1016,2024-05-27,Fixed-term,Confirmed,Hybrid
+ZT1268,Aishwarya Tiwari,aishwarya.tiwari@zentrova.example,India,Ahmedabad,Engineering,Software Engineer,L2,ZT1297,2024-05-31,Permanent,Confirmed,Hybrid
+ZT1269,Sneha Verma,sneha.verma@zentrova.example,India,Bengaluru,Engineering,Senior Software Engineer,L3,ZT1054,2024-05-31,Permanent,Confirmed,Hybrid
+ZT1270,Kwame Hughes,kwame.hughes@zentrova.example,United Kingdom,London,Data and AI,Associate Data Analyst,L1,ZT1112,2024-06-03,Permanent,Confirmed,Hybrid
+ZT1271,Vishal Gowda,vishal.gowda@zentrova.example,India,Bengaluru,Engineering,Lead Engineer,L4,ZT1054,2024-06-03,Permanent,Confirmed,Hybrid
+ZT1272,Rohan Chauhan,rohan.chauhan@zentrova.example,India,Bengaluru,IT and Security,Senior Security Engineer,L3,ZT1039,2024-06-07,Permanent,Confirmed,Office-based
+ZT1273,Kavya Mukherjee,kavya.mukherjee@zentrova.example,India,Bengaluru,Engineering,Software Engineer,L2,ZT1087,2024-06-12,Permanent,Confirmed,Hybrid
+ZT1274,Anusha Saxena,anusha.saxena@zentrova.example,India,Bengaluru,Engineering,Associate Engineer,L1,ZT1285,2024-06-21,Permanent,Confirmed,Hybrid
+ZT1275,Ramesh Reddy,ramesh.reddy@zentrova.example,India,Bengaluru,Engineering,Software Engineer,L2,ZT1068,2024-06-27,Fixed-term,Confirmed,Hybrid
+ZT1276,Komal Malhotra,komal.malhotra@zentrova.example,India,Bengaluru,People Operations,HR Business Partner,L3,ZT1019,2024-06-28,Permanent,Confirmed,Hybrid
+ZT1277,Mihir Shetty,mihir.shetty@zentrova.example,India,Bengaluru,Engineering,Senior Software Engineer,L3,ZT1121,2024-06-28,Permanent,Confirmed,Hybrid
+ZT1278,Kavya Gupta,kavya.gupta@zentrova.example,India,Ahmedabad,Engineering,Associate Engineer,L1,ZT1085,2024-07-05,Permanent,Confirmed,Hybrid
+ZT1279,Vivaan Naidu,vivaan.naidu@zentrova.example,India,Ahmedabad,Customer Success and Support,"Manager, Customer Success",L5,ZT1022,2024-07-05,Permanent,Confirmed,Hybrid
+ZT1280,Chloe Brown,chloe.brown@zentrova.example,United Kingdom,London,Engineering,Associate Engineer,L1,ZT1056,2024-07-15,Fixed-term,Confirmed,Hybrid
+ZT1281,Sowmya Iyer,sowmya.iyer@zentrova.example,India,Bengaluru,Engineering,Senior Software Engineer,L3,ZT1046,2024-07-22,Permanent,Confirmed,Hybrid
+ZT1282,Shruti Naidu,shruti.naidu@zentrova.example,India,Bengaluru,Engineering,Software Engineer,L2,ZT1014,2024-07-25,Permanent,Confirmed,Hybrid
+ZT1283,Deepak Pandya,deepak.pandya@zentrova.example,India,Bengaluru,Customer Success and Support,Support Engineer,L2,ZT1358,2024-07-31,Permanent,Confirmed,Office-based
+ZT1284,Imran Nair,imran.nair@zentrova.example,United Arab Emirates,Dubai,Engineering,Senior Software Engineer,L3,ZT1145,2024-08-01,Permanent,Confirmed,Hybrid
+ZT1285,Varun Banerjee,varun.banerjee@zentrova.example,India,Bengaluru,Engineering,Lead Engineer,L4,ZT1251,2024-08-16,Permanent,Confirmed,Hybrid
+ZT1286,Jay Shetty,jay.shetty@zentrova.example,India,Bengaluru,Engineering,Software Engineer,L2,ZT1048,2024-08-22,Permanent,Confirmed,Hybrid
+ZT1287,Emily Smith,emily.smith@zentrova.example,United Kingdom,London,Customer Success and Support,"Team Lead, Support",L4,ZT1158,2024-08-30,Permanent,Confirmed,Hybrid
+ZT1288,Krupa Shetty,krupa.shetty@zentrova.example,India,Bengaluru,Engineering,Engineering Manager,L5,ZT1002,2024-09-04,Permanent,Confirmed,Hybrid
+ZT1289,Pooja Verma,pooja.verma@zentrova.example,India,Bengaluru,Engineering,Architect,L6,ZT1244,2024-09-25,Permanent,Confirmed,Hybrid
+ZT1290,Joseph Hughes,joseph.hughes@zentrova.example,United Kingdom,London,Engineering,Software Engineer,L2,ZT1169,2024-10-01,Permanent,Confirmed,Hybrid
+ZT1291,Bhavna Reddy,bhavna.reddy@zentrova.example,India,Bengaluru,Data and AI,Lead Data Scientist,L4,ZT1003,2024-10-15,Permanent,Confirmed,Hybrid
+ZT1292,Harsh Pillai,harsh.pillai@zentrova.example,India,Bengaluru,Engineering,Lead Engineer,L4,ZT1014,2024-10-17,Permanent,Confirmed,Hybrid
+ZT1293,Meghna Singh,meghna.singh@zentrova.example,India,Ahmedabad,Engineering,Associate Engineer,L1,ZT1393,2024-10-17,Permanent,Confirmed,Hybrid
+ZT1294,Ananya Das,ananya.das@zentrova.example,India,Bengaluru,Finance and Legal,Senior Finance Executive,L2,ZT1004,2024-10-28,Permanent,Confirmed,Hybrid
+ZT1295,Pooja Thakkar,pooja.thakkar@zentrova.example,India,Ahmedabad,Engineering,Engineering Manager,L5,ZT1060,2024-10-28,Permanent,Confirmed,Hybrid
+ZT1296,Manish Kapoor,manish.kapoor@zentrova.example,India,Bengaluru,Engineering,Senior Software Engineer,L3,ZT1288,2024-10-30,Permanent,Confirmed,Hybrid
+ZT1297,Rekha Krishnan,rekha.krishnan@zentrova.example,India,Bengaluru,Engineering,Engineering Manager,L5,ZT1006,2024-11-05,Permanent,Confirmed,Hybrid
+ZT1298,Tushar Rao,tushar.rao@zentrova.example,India,Ahmedabad,Customer Success and Support,Senior Support Engineer,L3,ZT1026,2024-11-05,Permanent,Serving notice,Office-based
+ZT1299,Aditya Chauhan,aditya.chauhan@zentrova.example,India,Bengaluru,Engineering,Associate Engineer,L1,ZT1292,2024-11-06,Permanent,Confirmed,Hybrid
+ZT1300,Kunal Gupta,kunal.gupta@zentrova.example,India,Bengaluru,Data and AI,Data Engineer,L2,ZT1003,2024-11-07,Permanent,Confirmed,Hybrid
+ZT1301,Ramesh Thakkar,ramesh.thakkar@zentrova.example,India,Bengaluru,Engineering,Software Engineer,L2,ZT1103,2024-11-08,Permanent,Confirmed,Hybrid
+ZT1302,Shruti Hegde,shruti.hegde@zentrova.example,India,Bengaluru,Engineering,Lead Engineer,L4,ZT1060,2024-11-12,Permanent,Confirmed,Hybrid
+ZT1303,Noor Nair,noor.nair@zentrova.example,United Arab Emirates,Dubai,Engineering,Software Engineer,L2,ZT1320,2024-11-18,Permanent,Confirmed,Hybrid
+ZT1304,Payal Nair,payal.nair@zentrova.example,India,Bengaluru,Engineering,Software Engineer,L2,ZT1121,2024-11-26,Permanent,Confirmed,Hybrid
+ZT1305,Rania Al Hashimi,rania.al.hashimi@zentrova.example,United Arab Emirates,Dubai,Engineering,Lead Engineer,L4,ZT1197,2024-11-26,Permanent,Confirmed,Hybrid
+ZT1306,Anusha Banerjee,anusha.banerjee@zentrova.example,India,Bengaluru,IT and Security,Systems Engineer,L2,ZT1039,2024-12-02,Permanent,Confirmed,Office-based
+ZT1307,Aarav Verma,aarav.verma@zentrova.example,India,Bengaluru,Engineering,Software Engineer,L2,ZT1151,2024-12-24,Permanent,Confirmed,Hybrid
+ZT1308,Pallavi Mukherjee,pallavi.mukherjee@zentrova.example,India,Ahmedabad,Engineering,Software Engineer,L2,ZT1366,2025-01-02,Permanent,Confirmed,Hybrid
+ZT1309,Rekha Patel,rekha.patel@zentrova.example,India,Bengaluru,Sales and Marketing,"Assistant Manager, Marketing",L4,ZT1058,2025-01-07,Permanent,Confirmed,Hybrid
+ZT1310,Jay Patel,jay.patel@zentrova.example,India,Bengaluru,Data and AI,Data Engineer,L2,ZT1157,2025-01-09,Permanent,Confirmed,Hybrid
+ZT1311,Sana Haddad,sana.haddad@zentrova.example,United Arab Emirates,Dubai,Engineering,Senior Software Engineer,L3,ZT1323,2025-01-13,Permanent,Confirmed,Hybrid
+ZT1312,Swati Naidu,swati.naidu@zentrova.example,India,Ahmedabad,Sales and Marketing,Sales Executive,L1,ZT1012,2025-01-13,Permanent,Confirmed,Hybrid
+ZT1313,Karthik Singh,karthik.singh@zentrova.example,India,Bengaluru,People Operations,Senior HR Executive,L2,ZT1127,2025-01-16,Permanent,Confirmed,Hybrid
+ZT1314,Suresh Shah,suresh.shah@zentrova.example,India,Bengaluru,Engineering,Senior Software Engineer,L3,ZT1289,2025-01-17,Permanent,Confirmed,Hybrid
+ZT1315,Tanvi Chauhan,tanvi.chauhan@zentrova.example,India,Bengaluru,Engineering,Software Engineer,L2,ZT1025,2025-01-20,Permanent,Confirmed,Hybrid
+ZT1316,Ahmed Khan,ahmed.khan@zentrova.example,United Arab Emirates,Dubai,Engineering,Senior Software Engineer,L3,ZT1388,2025-01-21,Permanent,Confirmed,Hybrid
+ZT1317,Hetal Menon,hetal.menon@zentrova.example,India,Ahmedabad,Sales and Marketing,Senior Sales Executive,L2,ZT1023,2025-01-28,Permanent,Confirmed,Hybrid
+ZT1318,Jack Williams,jack.williams@zentrova.example,United Kingdom,London,Engineering,Software Engineer,L2,ZT1056,2025-01-31,Permanent,Confirmed,Hybrid
+ZT1319,Pooja Krishnan,pooja.krishnan@zentrova.example,India,Bengaluru,Data and AI,Senior Data Engineer,L3,ZT1157,2025-02-03,Permanent,Confirmed,Hybrid
+ZT1320,Maria Santos,maria.santos@zentrova.example,United Arab Emirates,Dubai,Engineering,Engineering Manager,L5,ZT1060,2025-02-10,Permanent,Confirmed,Hybrid
+ZT1321,Karthik Das,karthik.das@zentrova.example,India,Bengaluru,Engineering,Software Engineer,L2,ZT1088,2025-02-12,Permanent,Confirmed,Hybrid
+ZT1322,Pallavi Rao,pallavi.rao@zentrova.example,India,Ahmedabad,Engineering,Associate Engineer,L1,ZT1205,2025-02-17,Permanent,Confirmed,Hybrid
+ZT1323,Sunita Kapoor,sunita.kapoor@zentrova.example,United Arab Emirates,Dubai,Engineering,Engineering Manager,L5,ZT1054,2025-02-18,Permanent,Confirmed,Hybrid
+ZT1324,Mariam Nair,mariam.nair@zentrova.example,United Arab Emirates,Dubai,Engineering,Senior Software Engineer,L3,ZT1305,2025-02-24,Permanent,Confirmed,Hybrid
+ZT1325,James Smith,james.smith@zentrova.example,United Kingdom,London,Product and Design,Principal Product Manager,L5,ZT1086,2025-02-25,Permanent,Confirmed,Hybrid
+ZT1326,Sneha Desai,sneha.desai@zentrova.example,India,Ahmedabad,Engineering,Associate Engineer,L1,ZT1088,2025-02-25,Permanent,Confirmed,Hybrid
+ZT1327,Vivaan Kapoor,vivaan.kapoor@zentrova.example,India,Ahmedabad,Sales and Marketing,Senior Sales Executive,L2,ZT1023,2025-03-10,Permanent,Confirmed,Hybrid
+ZT1328,Priya Patel,priya.patel@zentrova.example,India,Ahmedabad,Engineering,Lead Engineer,L4,ZT1011,2025-03-18,Permanent,Confirmed,Hybrid
+ZT1329,Manish Singh,manish.singh@zentrova.example,India,Ahmedabad,People Operations,HR Business Partner,L3,ZT1019,2025-03-21,Permanent,Confirmed,Hybrid
+ZT1330,Naveen Chauhan,naveen.chauhan@zentrova.example,India,Bengaluru,Engineering,Associate Engineer,L1,ZT1048,2025-03-21,Fixed-term,Confirmed,Hybrid
+ZT1331,Pranav Pillai,pranav.pillai@zentrova.example,India,Bengaluru,Customer Success and Support,Support Associate,L1,ZT1021,2025-03-24,Permanent,Confirmed,Office-based
+ZT1332,Sunita Khan,sunita.khan@zentrova.example,United Arab Emirates,Dubai,Engineering,Associate Engineer,L1,ZT1388,2025-04-10,Permanent,Confirmed,Hybrid
+ZT1333,Divya Gupta,divya.gupta@zentrova.example,India,Bengaluru,Sales and Marketing,Sales Executive,L1,ZT1309,2025-04-28,Fixed-term,Confirmed,Hybrid
+ZT1334,Salma Reyes,salma.reyes@zentrova.example,United Arab Emirates,Dubai,Engineering,Software Engineer,L2,ZT1305,2025-04-28,Permanent,Confirmed,Hybrid
+ZT1335,Tanvi Jain,tanvi.jain@zentrova.example,India,Ahmedabad,People Operations,Senior HR Executive,L2,ZT1096,2025-05-02,Permanent,Confirmed,Hybrid
+ZT1336,Samuel Patel,samuel.patel@zentrova.example,United Kingdom,London,Engineering,Associate Engineer,L1,ZT1090,2025-06-02,Permanent,Confirmed,Remote
+ZT1337,Harsh Subramanian,harsh.subramanian@zentrova.example,India,Ahmedabad,Data and AI,Associate Data Analyst,L1,ZT1094,2025-06-09,Permanent,Confirmed,Hybrid
+ZT1338,Lucy Patel,lucy.patel@zentrova.example,United Kingdom,London,Engineering,Associate Engineer,L1,ZT1090,2025-06-09,Permanent,Confirmed,Hybrid
+ZT1339,Sneha Hegde,sneha.hegde@zentrova.example,India,Bengaluru,Customer Success and Support,Support Associate,L1,ZT1035,2025-06-09,Fixed-term,Confirmed,Office-based
+ZT1340,Pallavi Tiwari,pallavi.tiwari@zentrova.example,India,Bengaluru,Engineering,Software Engineer,L2,ZT1288,2025-06-13,Permanent,Confirmed,Hybrid
+ZT1341,Grace Menon,grace.menon@zentrova.example,United Arab Emirates,Dubai,Engineering,Engineering Manager,L5,ZT1016,2025-06-23,Permanent,Confirmed,Hybrid
+ZT1342,Oliver O'Connor,oliver.oconnor@zentrova.example,United Kingdom,London,Engineering,Engineering Manager,L5,ZT1065,2025-06-25,Permanent,Confirmed,Hybrid
+ZT1343,Aditi Pillai,aditi.pillai@zentrova.example,India,Bengaluru,Engineering,Software Engineer,L2,ZT1205,2025-06-30,Permanent,Confirmed,Hybrid
+ZT1344,Noor Khan,noor.khan@zentrova.example,United Arab Emirates,Dubai,Engineering,Software Engineer,L2,ZT1145,2025-07-07,Permanent,Confirmed,Hybrid
+ZT1345,Sneha Tiwari,sneha.tiwari@zentrova.example,India,Bengaluru,Engineering,Software Engineer,L2,ZT1011,2025-07-25,Permanent,Confirmed,Hybrid
+ZT1346,Khalid Santos,khalid.santos@zentrova.example,United Arab Emirates,Dubai,Product and Design,Lead Product Manager,L4,ZT1224,2025-07-30,Permanent,Confirmed,Hybrid
+ZT1347,Rohan Kulkarni,rohan.kulkarni@zentrova.example,India,Ahmedabad,Engineering,Software Engineer,L2,ZT1010,2025-08-04,Permanent,Confirmed,Hybrid
+ZT1348,Rahul Mehta,rahul.mehta@zentrova.example,India,Ahmedabad,IT and Security,IT Support Associate,L1,ZT1039,2025-08-13,Permanent,Confirmed,Office-based
+ZT1349,Deepa Mishra,deepa.mishra@zentrova.example,India,Bengaluru,Engineering,Software Engineer,L2,ZT1295,2025-08-14,Permanent,Confirmed,Hybrid
+ZT1350,Ganesh Deshmukh,ganesh.deshmukh@zentrova.example,India,Bengaluru,Data and AI,Data Engineer,L2,ZT1017,2025-08-14,Fixed-term,Confirmed,Hybrid
+ZT1351,Manish Mehta,manish.mehta@zentrova.example,India,Bengaluru,Engineering,Senior Software Engineer,L3,ZT1236,2025-08-14,Permanent,Confirmed,Hybrid
+ZT1352,Pallavi Naidu,pallavi.naidu@zentrova.example,India,Bengaluru,Engineering,Associate Engineer,L1,ZT1048,2025-08-14,Permanent,Confirmed,Hybrid
+ZT1353,Isha Mehta,isha.mehta@zentrova.example,India,Ahmedabad,Engineering,Software Engineer,L2,ZT1376,2025-08-18,Permanent,Confirmed,Hybrid
+ZT1354,Rahul Malhotra,rahul.malhotra@zentrova.example,India,Bengaluru,Engineering,Associate Engineer,L1,ZT1015,2025-08-18,Permanent,Confirmed,Hybrid
+ZT1355,Pranav Malhotra,pranav.malhotra@zentrova.example,India,Bengaluru,Engineering,Software Engineer,L2,ZT1087,2025-08-25,Permanent,Confirmed,Hybrid
+ZT1356,Yash Pillai,yash.pillai@zentrova.example,India,Ahmedabad,Customer Success and Support,Support Associate,L1,ZT1021,2025-08-26,Permanent,Confirmed,Office-based
+ZT1357,Rohan Deshmukh,rohan.deshmukh@zentrova.example,India,Bengaluru,Product and Design,Associate Designer,L1,ZT1346,2025-08-28,Fixed-term,Confirmed,Hybrid
+ZT1358,Diya Mukherjee,diya.mukherjee@zentrova.example,India,Ahmedabad,Customer Success and Support,"Team Lead, Support",L4,ZT1026,2025-09-08,Permanent,Confirmed,Hybrid
+ZT1359,Maria Rahman,maria.rahman@zentrova.example,United Arab Emirates,Dubai,Engineering,Software Engineer,L2,ZT1145,2025-09-17,Permanent,Confirmed,Hybrid
+ZT1360,Shreya Krishnan,shreya.krishnan@zentrova.example,India,Bengaluru,Engineering,Architect,L6,ZT1244,2025-09-17,Permanent,Confirmed,Hybrid
+ZT1361,Rahul Nair,rahul.nair@zentrova.example,India,Bengaluru,Engineering,Engineering Manager,L5,ZT1098,2025-09-22,Permanent,Confirmed,Hybrid
+ZT1362,Ahmed Hussain,ahmed.hussain@zentrova.example,United Arab Emirates,Dubai,Engineering,Associate Engineer,L1,ZT1414,2025-09-23,Permanent,Confirmed,Hybrid
+ZT1363,Pallavi Gupta,pallavi.gupta@zentrova.example,India,Bengaluru,Engineering,Associate Engineer,L1,ZT1057,2025-09-29,Permanent,Confirmed,Hybrid
+ZT1364,Aishwarya Subramanian,aishwarya.subramanian@zentrova.example,India,Bengaluru,Finance and Legal,Senior Accountant,L3,ZT1009,2025-10-10,Permanent,Serving notice,Hybrid
+ZT1365,Riya Tiwari,riya.tiwari@zentrova.example,India,Ahmedabad,Engineering,Senior Software Engineer,L3,ZT1151,2025-10-28,Permanent,Confirmed,Hybrid
+ZT1366,Sowmya Kulkarni,sowmya.kulkarni@zentrova.example,India,Ahmedabad,Engineering,Engineering Manager,L5,ZT1289,2025-10-31,Permanent,Confirmed,Hybrid
+ZT1367,Jack Stewart,jack.stewart@zentrova.example,United Kingdom,London,Customer Success and Support,"Team Lead, Support",L4,ZT1158,2025-11-03,Permanent,Confirmed,Hybrid
+ZT1368,Deepa Thakkar,deepa.thakkar@zentrova.example,India,Ahmedabad,Engineering,Senior Software Engineer,L3,ZT1068,2025-11-11,Permanent,Confirmed,Hybrid
+ZT1369,Imran Khan,imran.khan@zentrova.example,United Kingdom,London,People Operations,Senior HR Executive,L2,ZT1096,2025-11-17,Permanent,Confirmed,Hybrid
+ZT1370,Ramesh Jain,ramesh.jain@zentrova.example,India,Bengaluru,Product and Design,Product Analyst,L2,ZT1093,2025-11-24,Permanent,Confirmed,Hybrid
+ZT1371,Aishwarya Saxena,aishwarya.saxena@zentrova.example,India,Bengaluru,Sales and Marketing,Sales Executive,L1,ZT1125,2025-12-01,Permanent,Confirmed,Hybrid
+ZT1372,Sophie Thomas,sophie.thomas@zentrova.example,United Kingdom,London,Data and AI,Senior Data Engineer,L3,ZT1112,2025-12-01,Permanent,Confirmed,Hybrid
+ZT1373,Maria Menon,maria.menon@zentrova.example,United Arab Emirates,Dubai,Engineering,Associate Engineer,L1,ZT1305,2025-12-02,Fixed-term,Confirmed,Hybrid
+ZT1374,Gaurav Shah,gaurav.shah@zentrova.example,India,Bengaluru,Engineering,Associate Engineer,L1,ZT1117,2025-12-08,Permanent,Confirmed,Hybrid
+ZT1375,Komal Iyer,komal.iyer@zentrova.example,India,Ahmedabad,Engineering,Associate Engineer,L1,ZT1048,2025-12-08,Permanent,Confirmed,Hybrid
+ZT1376,Nikhil Reddy,nikhil.reddy@zentrova.example,India,Bengaluru,Engineering,Engineering Manager,L5,ZT1060,2025-12-15,Permanent,Confirmed,Hybrid
+ZT1377,Pooja Iyer,pooja.iyer@zentrova.example,India,Bengaluru,Engineering,Lead Engineer,L4,ZT1030,2025-12-15,Permanent,Confirmed,Hybrid
+ZT1378,Vishal Shah,vishal.shah@zentrova.example,India,Ahmedabad,Engineering,Senior Software Engineer,L3,ZT1011,2025-12-15,Permanent,Confirmed,Hybrid
+ZT1379,Joseph Walker,joseph.walker@zentrova.example,United Kingdom,London,Sales and Marketing,"Assistant Manager, Marketing",L4,ZT1163,2025-12-23,Permanent,Serving notice,Hybrid
+ZT1380,Siddharth Banerjee,siddharth.banerjee@zentrova.example,India,Bengaluru,Data and AI,Senior Data Engineer,L3,ZT1157,2026-01-09,Permanent,Confirmed,Hybrid
+ZT1381,Khalid Al Marzouqi,khalid.al.marzouqi@zentrova.example,United Arab Emirates,Dubai,Data and AI,Data Engineer,L2,ZT1409,2026-01-12,Fixed-term,Confirmed,Hybrid
+ZT1382,Komal Parmar,komal.parmar@zentrova.example,India,Bengaluru,Engineering,Software Engineer,L2,ZT1013,2026-01-26,Permanent,Confirmed,Hybrid
+ZT1383,Kunal Malhotra,kunal.malhotra@zentrova.example,India,Bengaluru,Customer Success and Support,Support Associate,L1,ZT1024,2026-01-28,Permanent,Confirmed,Office-based
+ZT1384,Nidhi Iyer,nidhi.iyer@zentrova.example,India,Bengaluru,Engineering,Associate Engineer,L1,ZT1285,2026-02-05,Permanent,Confirmed,Hybrid
+ZT1385,Pranav Subramanian,pranav.subramanian@zentrova.example,India,Ahmedabad,Engineering,Software Engineer,L2,ZT1151,2026-02-09,Permanent,Confirmed,Hybrid
+ZT1386,Vivaan Agarwal,vivaan.agarwal@zentrova.example,India,Bengaluru,Engineering,Senior Software Engineer,L3,ZT1302,2026-02-12,Permanent,Confirmed,Hybrid
+ZT1387,James Campbell,james.campbell@zentrova.example,United Kingdom,London,Customer Success and Support,Support Engineer,L2,ZT1367,2026-02-16,Permanent,Confirmed,Office-based
+ZT1388,Grace Al Hashimi,grace.al.hashimi@zentrova.example,United Arab Emirates,Dubai,Engineering,Lead Engineer,L4,ZT1320,2026-02-23,Permanent,Confirmed,Hybrid
+ZT1389,Hannah Clarke,hannah.clarke@zentrova.example,United Kingdom,London,Data and AI,Associate Data Analyst,L1,ZT1112,2026-02-24,Permanent,Confirmed,Hybrid
+ZT1390,Sowmya Thakkar,sowmya.thakkar@zentrova.example,India,Bengaluru,IT and Security,Systems Engineer,L2,ZT1039,2026-02-27,Permanent,Confirmed,Office-based
+ZT1391,Ankit Desai,ankit.desai@zentrova.example,India,Bengaluru,Product and Design,Senior Product Designer,L3,ZT1152,2026-03-12,Permanent,Confirmed,Hybrid
+ZT1392,Rania Farouk,rania.farouk@zentrova.example,United Arab Emirates,Dubai,Sales and Marketing,Senior Sales Executive,L2,ZT1395,2026-03-18,Permanent,Confirmed,Hybrid
+ZT1393,Sowmya Chauhan,sowmya.chauhan@zentrova.example,India,Bengaluru,Engineering,Lead Engineer,L4,ZT1366,2026-03-25,Permanent,Confirmed,Hybrid
+ZT1394,Tanvi Agarwal,tanvi.agarwal@zentrova.example,India,Bengaluru,Engineering,Associate Engineer,L1,ZT1191,2026-03-31,Permanent,Confirmed,Hybrid
+ZT1395,Salma Haddad,salma.haddad@zentrova.example,United Arab Emirates,Dubai,Sales and Marketing,"Assistant Manager, Marketing",L4,ZT1058,2026-04-06,Permanent,Confirmed,Hybrid
+ZT1396,Neha Kulkarni,neha.kulkarni@zentrova.example,India,Ahmedabad,Customer Success and Support,Support Associate,L1,ZT1035,2026-04-23,Permanent,Confirmed,Office-based
+ZT1397,Rahul Desai,rahul.desai@zentrova.example,India,Ahmedabad,Engineering,Software Engineer,L2,ZT1285,2026-04-27,Permanent,Confirmed,Hybrid
+ZT1398,Hetal Tiwari,hetal.tiwari@zentrova.example,India,Bengaluru,Data and AI,Data Engineer,L2,ZT1164,2026-05-04,Permanent,Probation,Hybrid
+ZT1399,Siddharth Patel,siddharth.patel@zentrova.example,India,Bengaluru,Data and AI,Data Engineer,L2,ZT1164,2026-05-19,Permanent,Probation,Hybrid
+ZT1400,Emily Wright,emily.wright@zentrova.example,United Kingdom,London,Customer Success and Support,Senior Support Engineer,L3,ZT1287,2026-05-21,Permanent,Probation,Office-based
+ZT1401,Ananya Subramanian,ananya.subramanian@zentrova.example,India,Bengaluru,Product and Design,Senior Product Designer,L3,ZT1086,2026-05-25,Permanent,Probation,Hybrid
+ZT1402,Sean Williams,sean.williams@zentrova.example,United Kingdom,London,Product and Design,Product Analyst,L2,ZT1325,2026-05-25,Permanent,Probation,Hybrid
+ZT1403,Tanvi Parmar,tanvi.parmar@zentrova.example,India,Bengaluru,Customer Success and Support,Senior Support Engineer,L3,ZT1026,2026-05-25,Permanent,Probation,Office-based
+ZT1404,Nidhi Reddy,nidhi.reddy@zentrova.example,India,Bengaluru,Engineering,Software Engineer,L2,ZT1030,2026-06-08,Permanent,Probation,Hybrid
+ZT1405,Aditi Malhotra,aditi.malhotra@zentrova.example,India,Ahmedabad,Product and Design,Product Analyst,L2,ZT1152,2026-06-15,Permanent,Probation,Hybrid
+ZT1406,Aditya Mukherjee,aditya.mukherjee@zentrova.example,India,Ahmedabad,Engineering,Software Engineer,L2,ZT1082,2026-06-22,Permanent,Probation,Hybrid
+ZT1407,Swati Patil,swati.patil@zentrova.example,India,Bengaluru,Customer Success and Support,Support Engineer,L2,ZT1358,2026-06-30,Permanent,Probation,Office-based
+ZT1408,Divya Gowda,divya.gowda@zentrova.example,India,Ahmedabad,Engineering,Senior Software Engineer,L3,ZT1376,2026-07-10,Fixed-term,Probation,Hybrid
+ZT1409,Angelo Rahman,angelo.rahman@zentrova.example,United Arab Emirates,Dubai,Data and AI,Lead Data Scientist,L4,ZT1017,2026-07-13,Permanent,Probation,Hybrid
+ZT1410,Harry Hughes,harry.hughes@zentrova.example,United Kingdom,London,Engineering,Software Engineer,L2,ZT1342,2026-07-16,Permanent,Probation,Hybrid
+ZT1411,Siddharth Pillai,siddharth.pillai@zentrova.example,India,Bengaluru,Engineering,Senior Software Engineer,L3,ZT1015,2026-07-30,Permanent,Probation,Hybrid
+ZT1412,Karthik Mukherjee,karthik.mukherjee@zentrova.example,India,Bengaluru,Data and AI,Data Engineer,L2,ZT1157,2026-07-31,Permanent,Probation,Hybrid
+ZT1413,Divya Desai,divya.desai@zentrova.example,India,Ahmedabad,Engineering,Senior Software Engineer,L3,ZT1013,2026-08-17,Permanent,Probation,Hybrid
+ZT1414,Tariq Farouk,tariq.farouk@zentrova.example,United Arab Emirates,Dubai,Engineering,Lead Engineer,L4,ZT1341,2026-08-17,Permanent,Probation,Hybrid
+ZT1415,Yash Shetty,yash.shetty@zentrova.example,India,Bengaluru,Engineering,Software Engineer,L2,ZT1295,2026-08-17,Permanent,Probation,Hybrid
+ZT1416,Komal Singh,komal.singh@zentrova.example,India,Ahmedabad,Engineering,Associate Engineer,L1,ZT1057,2026-08-28,Permanent,Probation,Hybrid
+ZT1417,Shruti Das,shruti.das@zentrova.example,India,Ahmedabad,Customer Success and Support,"Team Lead, Support",L4,ZT1026,2026-09-14,Permanent,Probation,Hybrid
+ZT1418,Lakshmi Mishra,lakshmi.mishra@zentrova.example,India,Bengaluru,Engineering,Associate Engineer,L1,ZT1068,2026-09-21,Permanent,Probation,Hybrid
+ZT1419,Manish Sharma,manish.sharma@zentrova.example,India,Bengaluru,Customer Success and Support,Support Associate,L1,ZT1417,2026-09-21,Permanent,Probation,Office-based
+ZT1420,Rajesh Cruz,rajesh.cruz@zentrova.example,United Arab Emirates,Dubai,Product and Design,Associate Designer,L1,ZT1346,2026-10-19,Permanent,Probation,Hybrid

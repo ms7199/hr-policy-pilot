@@ -1,0 +1,31 @@
+# Keep the build context small and free of secrets
+.git
+.github
+.env
+.env.*
+!.env.example
+
+# Python / tool caches
+.venv
+__pycache__
+*.py[cod]
+.mypy_cache
+.ruff_cache
+.pytest_cache
+.coverage
+htmlcov
+
+# Not needed inside the image
+web
+data
+tests
+docs
+scripts
+storage
+models
+.cache
+*.md
+!app/**/*.md
+.vscode
+.idea
+.DS_Store

@@ -1,0 +1,69 @@
+# Local development stack: Postgres + pgvector, the API (Dockerfile "dev" target)
+# and the web app (web/Dockerfile "dev" target).
+# Values come from .env (copy .env.example first).
+#
+#   make up      start everything
+#   make down    stop
+#   make reset   stop and delete the database volume (fresh DB on next start)
+
+name: policypilot
+
+services:
+  db:
+    # Postgres 17 matches new Supabase projects; pgvector 0.8.1 (iterative index scans)
+    image: pgvector/pgvector:0.8.1-pg17
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:?set in .env}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set in .env}
+      POSTGRES_DB: ${POSTGRES_DB:?set in .env}
+      APP_DB_USER: ${APP_DB_USER:?set in .env}
+      APP_DB_PASSWORD: ${APP_DB_PASSWORD:?set in .env}
+      TZ: UTC
+    ports:
+      # Mac port 5433 (avoids clashing with a local Postgres on 5432); Mac-only, not the network
+      - "127.0.0.1:${DB_HOST_PORT:-5433}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./docker/postgres/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    restart: unless-stopped
+
+  api:
+    build:
+      context: .
+      target: dev
+    image: policypilot-dev
+    env_file: .env
+    ports:
+      - "127.0.0.1:${API_PORT:-8000}:7860"
+    volumes:
+      - .:/app                         # live code from your Mac
+      - models:/models                 # Hugging Face model cache, survives rebuilds
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+
+  web:
+    # React + Vite dev server (web/Dockerfile "dev" target), live reload on http://localhost:5173
+    build:
+      context: ./web
+      target: dev
+    image: policypilot-web-dev
+    environment:
+      VITE_API_BASE_URL: http://localhost:${API_PORT:-8000}   # called from your browser, not the container
+      VITE_DEMO_LOGIN: "true"          # "Try the demo" buttons; the API needs DEMO_LOGIN_ENABLED=true
+    ports:
+      - "127.0.0.1:5173:5173"          # must match CORS_ORIGINS in .env
+    volumes:
+      - ./web:/web                     # live code from your Mac
+      - /web/node_modules              # Linux deps from the image; never the Mac's
+    restart: unless-stopped
+
+volumes:
+  pgdata:
+  models:

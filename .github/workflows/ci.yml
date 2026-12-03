@@ -1,0 +1,82 @@
+# CI: the same Makefile targets you run locally, inside the same Docker images.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    name: Lint, typecheck, test
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      # The container runs as uid 1000; let it write caches/coverage into the checkout.
+      - name: Make workspace writable for the container user
+        run: chmod -R a+rwX .
+
+      - name: Create CI .env (no real secrets needed)
+        run: |
+          cp .env.example .env
+          sed -i "s/generate-with-openssl-rand-hex-32/$(openssl rand -hex 32)/" .env
+          sed -i "s/^LLM_PROVIDER=.*/LLM_PROVIDER=fake/" .env
+
+      - name: Build dev image
+        run: make build
+
+      - name: Lint
+        run: make lint
+
+      - name: Typecheck
+        run: make typecheck
+
+      - name: Start database
+        run: docker compose up -d --wait db
+
+      - name: Migrations apply cleanly
+        run: make migrate
+
+      - name: Tests
+        run: make test
+
+      - name: Build web image
+        run: docker compose build web
+
+      - name: Web lint, typecheck, test, build
+        run: make web-check
+
+      - name: Web API types match the API
+        run: |
+          make web-types
+          git diff --exit-code -- web/src/api || (echo "::error::API types are stale. Run 'make web-types' and commit." && exit 1)
+
+      - name: Database logs on failure
+        if: failure()
+        run: docker compose logs db
+
+  build-prod:
+    name: Build production image
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-buildx-action@v3
+      - name: Build prod target
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          target: prod
+          push: false
+          tags: policypilot:ci
+          cache-from: type=gha
+          cache-to: type=gha,mode=max

@@ -1,0 +1,13 @@
+"""Storage interface. Keys look like '<company_id>/<document_id>/original.pdf'."""
+
+from typing import Protocol
+
+
+class FileStorage(Protocol):
+    async def save(self, key: str, data: bytes) -> None: ...
+
+    async def read(self, key: str) -> bytes: ...
+
+    async def delete(self, key: str) -> None: ...
+
+    async def exists(self, key: str) -> bool: ...

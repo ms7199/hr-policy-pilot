@@ -1,0 +1,11 @@
+# Linux line endings everywhere, so files behave the same on Mac, CI and production
+* text=auto eol=lf
+
+# Test dataset: keep byte-for-byte as generated (CSVs use CRLF)
+data/** -text
+
+# Binary files: never touch
+*.pdf  binary
+*.docx binary
+*.png  binary
+*.jpg  binary

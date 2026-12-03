@@ -1,0 +1,37 @@
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+.coverage
+htmlcov/
+*.egg-info/
+
+# Web app
+web/node_modules/
+web/dist/
+web/coverage/
+*.tsbuildinfo
+
+# Local data and caches
+/storage/*
+!/storage/.gitkeep
+/models/
+.cache/
+
+# Eval output (keep folder)
+tests/eval/reports/*
+!tests/eval/reports/.gitkeep
+
+# OS / editor
+.claude/settings.local.json
+.DS_Store
+.vscode/
+.idea/

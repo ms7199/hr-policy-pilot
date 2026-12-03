@@ -1,0 +1,167 @@
+"""Settings loaded from environment variables.
+
+This is the only module that reads the environment. Everything else receives a
+`Settings` object (via `get_settings()` or FastAPI dependencies).
+"""
+
+from functools import lru_cache
+from typing import Annotated, Literal
+
+from pydantic import Field, SecretStr, field_validator, model_validator
+from pydantic_settings import BaseSettings, NoDecode, SettingsConfigDict
+
+AppEnv = Literal["local", "test", "prod"]
+LogLevel = Literal["DEBUG", "INFO", "WARNING", "ERROR"]
+
+_PLACEHOLDER_SECRETS = {"generate-with-openssl-rand-hex-32", "change-me"}
+
+
+class Settings(BaseSettings):
+    model_config = SettingsConfigDict(
+        env_file=".env",
+        env_file_encoding="utf-8",
+        extra="ignore",
+        case_sensitive=False,
+    )
+
+    # ---------- App ----------
+    app_env: AppEnv = "local"
+    app_name: str = "policypilot"
+    log_level: LogLevel = "INFO"
+    cors_origins: Annotated[list[str], NoDecode] = Field(default_factory=list)
+
+    # ---------- Database ----------
+    database_url: SecretStr
+    database_migration_url: SecretStr | None = None
+    db_pool_size: int = Field(default=5, ge=1, le=50)
+    db_connect_timeout_seconds: float = Field(default=5.0, gt=0)
+
+    # ---------- Auth ----------
+    jwt_secret: SecretStr
+    jwt_algorithm: str = "HS256"
+    jwt_expire_minutes: int = Field(default=60, ge=1)
+    invite_expire_hours: int = Field(default=168, ge=1)
+    # Frontend page that accepts invites; the token is appended as ?token=...
+    invite_url_base: str = "http://localhost:5173/accept-invite"
+    # Password given to seeded demo accounts. Only used when APP_ENV=local.
+    demo_password: SecretStr | None = None
+    # One-click "Try as employee / as HR" logins into the seeded demo accounts, no password.
+    # Off by default, and refused in prod until demo accounts are made read-only.
+    demo_login_enabled: bool = False
+    demo_employee_email: str = "aditya.nair@zentrova.example"
+    demo_hr_email: str = "hr.admin@zentrova.example"
+
+    # ---------- LLM ----------
+    llm_provider: Literal["groq", "fake"] = "groq"
+    groq_api_key: SecretStr | None = None
+    groq_model: str = "llama-3.3-70b-versatile"
+    llm_timeout_seconds: float = Field(default=30.0, gt=0)
+    llm_max_retries: int = Field(default=3, ge=0)
+
+    # ---------- Local models ----------
+    embedding_model: str = "BAAI/bge-m3"
+    embedding_model_revision: str = "main"
+    reranker_model: str = "BAAI/bge-reranker-v2-m3"
+    reranker_model_revision: str = "main"
+    model_device: Literal["cpu", "cuda", "mps"] = "cpu"
+    # "fake" = deterministic hash vectors for tests/CI (no model download)
+    embedder_backend: Literal["bge", "fake"] = "bge"
+    embedding_batch_size: int = Field(default=16, ge=1)
+    # Load models at startup (prod) instead of on first use (dev: fast reloads)
+    preload_models: bool = False
+
+    # ---------- Retrieval ----------
+    keyword_top_k: int = Field(default=30, ge=1)
+    vector_top_k: int = Field(default=30, ge=1)
+    rrf_k: int = Field(default=60, ge=1)
+    rerank_candidates: int = Field(default=40, ge=1)
+    rerank_top_n: int = Field(default=6, ge=1)
+    rerank_threshold: float = 0.3
+
+    # ---------- Ingestion ----------
+    max_upload_mb: int = Field(default=20, ge=1)
+    allowed_extensions: Annotated[list[str], NoDecode] = Field(
+        default_factory=lambda: ["pdf", "docx"]
+    )
+    chunker_version: str = "v1"
+    max_chunk_words: int = Field(default=300, ge=50)
+    ocr_enabled: bool = True
+
+    # ---------- Storage ----------
+    storage_backend: Literal["local", "supabase"] = "local"
+    local_storage_path: str = "/app/storage"
+    supabase_url: str | None = None
+    supabase_service_key: SecretStr | None = None
+    supabase_bucket: str = "policies"
+
+    # ---------- Rate limiting ----------
+    rate_limit_enabled: bool = True
+    rate_limit_auth: str = "10/minute"
+    rate_limit_chat: str = "20/minute"
+    rate_limit_upload: str = "10/minute"
+
+    # ---------- Observability ----------
+    sentry_dsn: SecretStr | None = None
+    langfuse_public_key: str | None = None
+    langfuse_secret_key: SecretStr | None = None
+    langfuse_host: str = "https://cloud.langfuse.com"
+
+    # ------------------------------------------------------------------ validators
+    @field_validator("cors_origins", "allowed_extensions", mode="before")
+    @classmethod
+    def _split_csv(cls, value: object) -> object:
+        if isinstance(value, str):
+            return [item.strip() for item in value.split(",") if item.strip()]
+        return value
+
+    @field_validator("allowed_extensions")
+    @classmethod
+    def _normalise_extensions(cls, value: list[str]) -> list[str]:
+        return [ext.lower().lstrip(".") for ext in value]
+
+    @field_validator(
+        "groq_api_key",
+        "sentry_dsn",
+        "langfuse_secret_key",
+        "supabase_service_key",
+        "demo_password",
+        mode="before",
+    )
+    @classmethod
+    def _empty_secret_is_none(cls, value: object) -> object:
+        return None if value == "" else value
+
+    @model_validator(mode="after")
+    def _check_production_safety(self) -> "Settings":
+        if self.app_env != "prod":
+            return self
+        secret = self.jwt_secret.get_secret_value()
+        if len(secret) < 32 or secret in _PLACEHOLDER_SECRETS:
+            raise ValueError("JWT_SECRET must be a random value of at least 32 characters in prod")
+        if self.demo_login_enabled:
+            raise ValueError(
+                "DEMO_LOGIN_ENABLED is not allowed in prod yet: demo accounts are not read-only"
+            )
+        if self.llm_provider == "groq" and self.groq_api_key is None:
+            raise ValueError("GROQ_API_KEY is required in prod when LLM_PROVIDER=groq")
+        if self.storage_backend == "supabase" and not (
+            self.supabase_url and self.supabase_service_key
+        ):
+            raise ValueError("SUPABASE_URL and SUPABASE_SERVICE_KEY are required for supabase")
+        return self
+
+    # ------------------------------------------------------------------ helpers
+    @property
+    def is_prod(self) -> bool:
+        return self.app_env == "prod"
+
+    @property
+    def json_logs(self) -> bool:
+        """JSON logs everywhere except local development (readable console output)."""
+        return self.app_env != "local"
+
+
+@lru_cache
+def get_settings() -> Settings:
+    """Load settings once per process."""
+    return Settings()  # required values (DATABASE_URL, JWT_SECRET) come from the environment

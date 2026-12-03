@@ -1,0 +1,58 @@
+/*
+ * Design tokens: the only place colours are defined (web/PLAN.md §1.1).
+ * Light = "paper", dark = "night reading". Dark applies when the system asks for it
+ * (unless the user picked light) or when the user picked dark.
+ */
+
+:root {
+  --paper: #f6f4ee;
+  --sheet: #fcfbf8;
+  --rule: #e4e0d6;
+  --rule-strong: #cfc9bb;
+  --ink: #1c1b19;
+  --ink-muted: #6b675e;
+  --ledger: #1e4d3a;
+  --ledger-hover: #163b2c;
+  --on-ledger: #fcfbf8;
+  --marker: #fce68a;
+  --redline: #b4441c;
+  --danger: #a3271f;
+  --ok: #2f6b3f;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #161513;
+    --sheet: #1e1d1a;
+    --rule: #2e2c28;
+    --rule-strong: #403d37;
+    --ink: #ece8df;
+    --ink-muted: #9b968b;
+    --ledger: #8cc3a8;
+    --ledger-hover: #a9d4be;
+    --on-ledger: #161513;
+    --marker: rgb(245 220 122 / 0.24);
+    --redline: #e58a63;
+    --danger: #ef8077;
+    --ok: #86c79a;
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme="dark"] {
+  --paper: #161513;
+  --sheet: #1e1d1a;
+  --rule: #2e2c28;
+  --rule-strong: #403d37;
+  --ink: #ece8df;
+  --ink-muted: #9b968b;
+  --ledger: #8cc3a8;
+  --ledger-hover: #a9d4be;
+  --on-ledger: #161513;
+  --marker: rgb(245 220 122 / 0.24);
+  --redline: #e58a63;
+  --danger: #ef8077;
+  --ok: #86c79a;
+  color-scheme: dark;
+}

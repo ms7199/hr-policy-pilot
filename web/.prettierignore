@@ -1,0 +1,6 @@
+dist
+coverage
+pnpm-lock.yaml
+design
+src/api/schema.d.ts
+src/api/openapi.json
