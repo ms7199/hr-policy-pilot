@@ -15,6 +15,9 @@ def _settings(**overrides: Any) -> Settings:
         "groq_api_key": "gsk_test",
         # The dev .env turns this on and reaches the process environment; pin it here.
         "demo_login_enabled": False,
+        # Likewise the model revisions: use the pinned defaults, not the dev .env values.
+        "embedding_model_revision": Settings.model_fields["embedding_model_revision"].default,
+        "reranker_model_revision": Settings.model_fields["reranker_model_revision"].default,
     }
     values.update(overrides)
     return Settings(_env_file=None, **values)
@@ -50,6 +53,17 @@ def test_prod_accepts_valid_settings() -> None:
     settings = _settings(app_env="prod")
     assert settings.is_prod
     assert settings.json_logs
+
+
+@pytest.mark.parametrize("field", ["embedding_model_revision", "reranker_model_revision"])
+def test_prod_refuses_unpinned_model_revision(field: str) -> None:
+    with pytest.raises(ValidationError, match=field.upper()):
+        _settings(app_env="prod", **{field: "main"})
+
+
+@pytest.mark.parametrize("field", ["embedding_model_revision", "reranker_model_revision"])
+def test_model_revisions_are_pinned_by_default(field: str) -> None:
+    assert len(Settings.model_fields[field].default) == 40
 
 
 def test_demo_login_is_off_by_default() -> None:

@@ -4,6 +4,7 @@ This is the only module that reads the environment. Everything else receives a
 `Settings` object (via `get_settings()` or FastAPI dependencies).
 """
 
+import re
 from functools import lru_cache
 from typing import Annotated, Literal
 
@@ -14,6 +15,7 @@ AppEnv = Literal["local", "test", "prod"]
 LogLevel = Literal["DEBUG", "INFO", "WARNING", "ERROR"]
 
 _PLACEHOLDER_SECRETS = {"generate-with-openssl-rand-hex-32", "change-me"}
+_COMMIT_HASH = re.compile(r"[0-9a-f]{40}")
 
 
 class Settings(BaseSettings):
@@ -60,9 +62,11 @@ class Settings(BaseSettings):
 
     # ---------- Local models ----------
     embedding_model: str = "BAAI/bge-m3"
-    embedding_model_revision: str = "main"
+    # Hugging Face commit hashes: a moving branch like "main" would silently change the
+    # vectors, so prod refuses anything that is not a full 40-character hash.
+    embedding_model_revision: str = "5617a9f61b028005a4858fdac845db406aefb181"
     reranker_model: str = "BAAI/bge-reranker-v2-m3"
-    reranker_model_revision: str = "main"
+    reranker_model_revision: str = "953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e"
     model_device: Literal["cpu", "cuda", "mps"] = "cpu"
     # "fake" = deterministic hash vectors for tests/CI (no model download)
     embedder_backend: Literal["bge", "fake"] = "bge"
@@ -142,6 +146,9 @@ class Settings(BaseSettings):
             raise ValueError(
                 "DEMO_LOGIN_ENABLED is not allowed in prod yet: demo accounts are not read-only"
             )
+        for name in ("embedding_model_revision", "reranker_model_revision"):
+            if not _COMMIT_HASH.fullmatch(getattr(self, name)):
+                raise ValueError(f"{name.upper()} must be a full commit hash in prod")
         if self.llm_provider == "groq" and self.groq_api_key is None:
             raise ValueError("GROQ_API_KEY is required in prod when LLM_PROVIDER=groq")
         if self.storage_backend == "supabase" and not (
