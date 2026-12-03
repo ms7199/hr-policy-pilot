@@ -11,7 +11,7 @@ the employee to HR. It doesn't guess.
 One deployment serves **many companies**. No company can see another company's data.
 
 This repo is the **API and AI pipeline**. The web app (React) lives in its own repo,
-[policypilot-web](https://github.com/<your-username>/policypilot-web).
+[policypilot-web](https://github.com/ms7199/policypilot-web).
 
 > **Status:** steps 0–3 are done: the project skeleton, database and login system, employee management,
 > and document upload and processing. The search and chat features come next. See [Roadmap](#roadmap).
@@ -266,7 +266,7 @@ After `make seed`, every demo account uses the password set as `DEMO_PASSWORD` i
 
 ### In the web app
 
-Start the [web app](https://github.com/<your-username>/policypilot-web) (`make up` in that repo), open
+Start the [web app](https://github.com/ms7199/policypilot-web) (`make up` in that repo), open
 http://localhost:5173 and sign in with any account above, or use the demo buttons
 (set `DEMO_LOGIN_ENABLED=true` in `.env`).
 
