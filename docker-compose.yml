@@ -11,7 +11,7 @@ name: policypilot
 services:
   db:
     # Postgres 17 matches new Supabase projects; pgvector 0.8.1 (iterative index scans)
-    image: pgvector/pgvector:0.8.1-pg17
+    image: pgvector/pgvector:0.8.7-pg17
     environment:
       POSTGRES_USER: ${POSTGRES_USER:?set in .env}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set in .env}
