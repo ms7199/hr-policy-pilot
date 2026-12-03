@@ -1,9 +1,10 @@
 """Write the API's OpenAPI schema to a JSON file.
 
-The web app generates its TypeScript API types from this file (`make web-types`),
-and CI fails if the committed types no longer match the API.
+The web app (policypilot-web repo) generates its TypeScript API types from this
+schema. CI exports it as a build artifact; locally the web repo pulls it from the
+running API with `make types`.
 
-    python -m scripts.export_openapi web/src/api/openapi.json
+    python -m scripts.export_openapi openapi.json
 """
 
 from __future__ import annotations

@@ -14,12 +14,6 @@ __pycache__/
 htmlcov/
 *.egg-info/
 
-# Web app
-web/node_modules/
-web/dist/
-web/coverage/
-*.tsbuildinfo
-
 # Local data and caches
 /storage/*
 !/storage/.gitkeep
@@ -35,3 +29,6 @@ tests/eval/reports/*
 .DS_Store
 .vscode/
 .idea/
+
+# API schema export (make openapi); the web repo keeps its own copy
+/openapi.json

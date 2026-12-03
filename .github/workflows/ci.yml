@@ -49,16 +49,15 @@ jobs:
       - name: Tests
         run: make test
 
-      - name: Build web image
-        run: docker compose build web
+      # The web app (policypilot-web repo) generates its API types from this schema.
+      - name: Export OpenAPI schema
+        run: make openapi
 
-      - name: Web lint, typecheck, test, build
-        run: make web-check
-
-      - name: Web API types match the API
-        run: |
-          make web-types
-          git diff --exit-code -- web/src/api || (echo "::error::API types are stale. Run 'make web-types' and commit." && exit 1)
+      - name: Upload OpenAPI schema
+        uses: actions/upload-artifact@v4
+        with:
+          name: openapi
+          path: openapi.json
 
       - name: Database logs on failure
         if: failure()

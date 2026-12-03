@@ -38,8 +38,8 @@ Goal: production-grade portfolio project to present in interviews. Favor visible
 - Tenant isolation: `company_id` on every row + Postgres Row-Level Security as a second guard
 - File storage: local folder in dev, Supabase Storage in production (HF Spaces disk is ephemeral)
 
-### Frontend (from step 6)
-- React + Vite + TypeScript + Tailwind, hosted on Vercel
+### Frontend (separate repo)
+- React + Vite + TypeScript + Tailwind, hosted on Vercel. Lives in its own repo, `policypilot-web`, checked out next to this one (`../policypilot-web`); its PLAN.md and UI-UX-RULES.md govern frontend work.
 
 ### Quality and testing
 - Ruff (lint + format), mypy strict on `app/`
@@ -70,7 +70,7 @@ Kubernetes, Terraform, microservices, Kafka/RabbitMQ, Redis, Prometheus/Grafana,
 7. Test against the question set and fix the weakest stage
 8. Only then agent features such as leave application
 
-Current stage: steps 0, 2 and 3 done (step 4's version replace is built into ingestion; delete + versions API still to do). Step 2 = full schema (all tables for steps 2–7) + RLS + auth: company signup, login (JWT), invites, employee management + CSV import, `make seed` demo data. Step 3 = upload API (202 + background job), Docling parse/OCR, section chunking, country tags, BGE-M3 embeddings, `make ingest`. 76 backend tests passing. Frontend (built ahead of step 6, see `web/PLAN.md`): home page, sign-in (login, signup, accept-invite, demo login, app shell, profile) and the HR Employees section done. Next: step 4 remainder (DELETE, versions list), then step 5 retrieval. No GitHub repo yet.
+Current stage: steps 0, 2 and 3 done (step 4's version replace is built into ingestion; delete + versions API still to do). Step 2 = full schema (all tables for steps 2–7) + RLS + auth: company signup, login (JWT), invites, employee management + CSV import, `make seed` demo data. Step 3 = upload API (202 + background job), Docling parse/OCR, section chunking, country tags, BGE-M3 embeddings, `make ingest`. 76 backend tests passing. Frontend (separate repo `policypilot-web`, built ahead of step 6): home page, sign-in (login, signup, accept-invite, demo login, app shell, profile) and the HR Employees section done. Next: step 4 remainder (DELETE, versions list), then step 5 retrieval. Two repos (backend here, frontend in `policypilot-web`), committed locally; not on GitHub yet.
 
 Dev Mac: Intel x86_64, 16 GB RAM, Docker Desktop. Its CLI lives in `~/.docker/bin`; the Makefile finds it even when it isn't on PATH. Heavy ML deps (docling, torch CPU, sentence-transformers) are added in step 3, not before.
 
@@ -139,7 +139,6 @@ tests/            # unit/, integration/, eval/
 scripts/          # seed, ingest_folder, bench
 data/             # Zentrova dataset
 docs/             # design.md, adr/, eval-history.md
-web/              # frontend (React + Vite + TS); plan in web/PLAN.md, UI/UX rules in web/UI-UX-RULES.md (follow them for every frontend change)
 .github/          # workflows/ci.yml, workflows/deploy.yml, dependabot.yml
 Dockerfile  docker-compose.yml  Makefile  pyproject.toml  .env.example  .pre-commit-config.yaml
 ```
@@ -152,10 +151,11 @@ All run inside Docker (`make help` lists them). API on http://localhost:8000 (`/
 - `make lint`, `make format`, `make typecheck`, `make test`, `make test-unit`, `make check` (= what CI runs)
 - `make migrate`, `make revision m="message"`, `make downgrade`
 - `make seed`: demo companies + 420 Zentrova employees, password = `DEMO_PASSWORD` (local only)
-- Demo login: `DEMO_LOGIN_ENABLED=true` (API, never prod: Settings refuses it) + `VITE_DEMO_LOGIN=true` (web, set in compose) show "Try as employee / as HR"; needs `make seed` first
+- Demo login: `DEMO_LOGIN_ENABLED=true` (API, never prod: Settings refuses it) + `VITE_DEMO_LOGIN=true` (set in the web repo's compose) show "Try as employee / as HR"; needs `make seed` first
 - `make ingest`: ingest all Zentrova policies as `hr.admin@zentrova.example` (real models; first run downloads ~2.5 GB into the `models` volume)
 - `make build-prod`: build the production image
-- Web app (`web/`, http://localhost:5173, `/styleguide` in dev): `make up` starts it with the rest; `make web` (foreground), `make web-check` (lint incl. design rules, typecheck, tests, build), `make web-types` (regenerate API types after API changes; CI fails if stale), `make web-add p="pkg"` then `make up`
+- `make openapi`: export the API schema to `openapi.json` (git-ignored; CI uploads it as an artifact). After an API change, run `make types` in `../policypilot-web` with this API running, and commit the updated types there.
+- Web app: separate repo `policypilot-web` (`make up` there, http://localhost:5173). CORS_ORIGINS and INVITE_URL_BASE in `.env` point at it.
 - Dependencies: edit `pyproject.toml`, then regenerate the lock inside Docker:
   `docker run --rm -v "$PWD":/work -w /work ghcr.io/astral-sh/uv:0.13.8-python3.12-trixie-slim uv lock`, then `make up` (rebuilds AND restarts; `make build` alone leaves the running container on the old image)
 - Pre-commit (on the Mac, via uv): `uvx pre-commit install`

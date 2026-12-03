@@ -27,16 +27,6 @@ repos:
         args: ["--fix"]
       - id: ruff-format
 
-  # Web app: ESLint (incl. design rules) + Prettier, run in Docker. Only when web/ changes.
-  - repo: local
-    hooks:
-      - id: web-lint
-        name: web lint (eslint + prettier, in Docker)
-        entry: make web-lint
-        language: system
-        files: ^web/
-        pass_filenames: false
-
   # Docker-based variant: needs only Docker on the Mac (no Go toolchain)
   - repo: https://github.com/gitleaks/gitleaks
     rev: v8.30.1

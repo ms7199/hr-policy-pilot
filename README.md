@@ -10,6 +10,9 @@ the employee to HR. It doesn't guess.
 
 One deployment serves **many companies**. No company can see another company's data.
 
+This repo is the **API and AI pipeline**. The web app (React) lives in its own repo,
+[policypilot-web](https://github.com/<your-username>/policypilot-web).
+
 > **Status:** steps 0–3 are done: the project skeleton, database and login system, employee management,
 > and document upload and processing. The search and chat features come next. See [Roadmap](#roadmap).
 
@@ -261,7 +264,13 @@ After `make seed`, every demo account uses the password set as `DEMO_PASSWORD` i
 | `maria.farouk@zentrova.example` | Zentrova | Employee | UAE rules |
 | `hr@northwind.example` | Northwind | HR admin | A second company, for testing isolation |
 
-### In the browser (easiest)
+### In the web app
+
+Start the [web app](https://github.com/<your-username>/policypilot-web) (`make up` in that repo), open
+http://localhost:5173 and sign in with any account above, or use the demo buttons
+(set `DEMO_LOGIN_ENABLED=true` in `.env`).
+
+### In the API docs
 
 1. Open http://localhost:8000/docs.
 2. Call `POST /api/v1/auth/login` with an email and password from the table above. Copy the `access_token`.
@@ -375,6 +384,7 @@ Every command runs inside Docker. Run `make help` to see the full list.
 | `make seed` / `make ingest` | Load demo data / demo policies |
 | `make reset` | ⚠️ Stop and **delete the database** (fresh start) |
 | `make build-prod` | Build the production image |
+| `make openapi` | Export the API schema to `openapi.json` (the web app's types come from it) |
 
 **Connecting a database tool (pgAdmin, DBeaver):** host `localhost`, port `DB_HOST_PORT` from `.env`,
 database `POSTGRES_DB`, user `POSTGRES_USER`, password `POSTGRES_PASSWORD`.

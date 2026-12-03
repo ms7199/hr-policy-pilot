@@ -16,7 +16,6 @@ __pycache__
 htmlcov
 
 # Not needed inside the image
-web
 data
 tests
 docs

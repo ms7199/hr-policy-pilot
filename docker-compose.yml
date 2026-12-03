@@ -1,5 +1,5 @@
-# Local development stack: Postgres + pgvector, the API (Dockerfile "dev" target)
-# and the web app (web/Dockerfile "dev" target).
+# Local development stack: Postgres + pgvector and the API (Dockerfile "dev" target).
+# The web app is its own repo (policypilot-web) with its own compose file.
 # Values come from .env (copy .env.example first).
 #
 #   make up      start everything
@@ -46,22 +46,6 @@ services:
     depends_on:
       db:
         condition: service_healthy
-    restart: unless-stopped
-
-  web:
-    # React + Vite dev server (web/Dockerfile "dev" target), live reload on http://localhost:5173
-    build:
-      context: ./web
-      target: dev
-    image: policypilot-web-dev
-    environment:
-      VITE_API_BASE_URL: http://localhost:${API_PORT:-8000}   # called from your browser, not the container
-      VITE_DEMO_LOGIN: "true"          # "Try the demo" buttons; the API needs DEMO_LOGIN_ENABLED=true
-    ports:
-      - "127.0.0.1:5173:5173"          # must match CORS_ORIGINS in .env
-    volumes:
-      - ./web:/web                     # live code from your Mac
-      - /web/node_modules              # Linux deps from the image; never the Mac's
     restart: unless-stopped
 
 volumes:
