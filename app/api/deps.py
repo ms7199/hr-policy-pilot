@@ -16,6 +16,7 @@ from sqlalchemy.ext.asyncio import AsyncEngine, AsyncSession, async_sessionmaker
 
 from app.core.config import Settings
 from app.core.exceptions import AuthenticationError, PermissionDeniedError
+from app.core.ml import ModelRegistry
 from app.core.principal import CurrentUser
 from app.core.security import TokenClaims, decode_access_token, to_role
 from app.db.repositories import employee_repo
@@ -120,5 +121,11 @@ def get_ingestion_context(request: Request) -> IngestionContext:
     return ctx
 
 
+def get_models(request: Request) -> ModelRegistry:
+    models: ModelRegistry = request.app.state.models
+    return models
+
+
 StorageDep = Annotated[FileStorage, Depends(get_storage)]
+ModelsDep = Annotated[ModelRegistry, Depends(get_models)]
 IngestionDep = Annotated[IngestionContext, Depends(get_ingestion_context)]

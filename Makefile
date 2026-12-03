@@ -82,6 +82,9 @@ seed: ## Load demo companies and employees (local only; safe to re-run)
 ingest: ## Ingest the Zentrova policies as its HR admin (real models; slow the first time)
 	$(RUN) python -m scripts.ingest_folder data/Zentrova_HR_test_dataset/policies
 
+eval-retrieval: ## Score retrieval on the 73 test questions (needs make ingest; ARGS="--no-rerank" etc.)
+	$(RUN) python -m scripts.eval_retrieval $(ARGS)
+
 # ---------------------------------------------------------------- API schema
 openapi: ## Export the API's OpenAPI schema to openapi.json (the web repo also pulls it live: make types)
 	$(RUN_ND) python -m scripts.export_openapi openapi.json

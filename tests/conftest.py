@@ -39,6 +39,7 @@ def test_settings() -> Settings:
             "llm_provider": "fake",
             "rate_limit_enabled": False,
             "embedder_backend": "fake",
+            "reranker_backend": "fake",
             "preload_models": False,
             # uploaded test files go to a throwaway folder, not ./storage
             "local_storage_path": tempfile.mkdtemp(prefix="policypilot-test-storage-"),

@@ -71,6 +71,10 @@ class Settings(BaseSettings):
     # "fake" = deterministic hash vectors for tests/CI (no model download)
     embedder_backend: Literal["bge", "fake"] = "bge"
     embedding_batch_size: int = Field(default=16, ge=1)
+    reranker_backend: Literal["bge", "fake"] = "bge"
+    reranker_batch_size: int = Field(default=8, ge=1)
+    # question + passage are cut to this many tokens before scoring
+    reranker_max_tokens: int = Field(default=512, ge=64)
     # Load models at startup (prod) instead of on first use (dev: fast reloads)
     preload_models: bool = False
 
@@ -80,7 +84,10 @@ class Settings(BaseSettings):
     rrf_k: int = Field(default=60, ge=1)
     rerank_candidates: int = Field(default=40, ge=1)
     rerank_top_n: int = Field(default=6, ge=1)
-    rerank_threshold: float = 0.3
+    rerank_threshold: float = Field(default=0.3, ge=0, le=1)
+    # HNSW candidate list size per vector search (pgvector default 40); higher = better recall
+    hnsw_ef_search: int = Field(default=100, ge=1, le=1000)
+    max_query_chars: int = Field(default=500, ge=10)
 
     # ---------- Ingestion ----------
     max_upload_mb: int = Field(default=20, ge=1)
