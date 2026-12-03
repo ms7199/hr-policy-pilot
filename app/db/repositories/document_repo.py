@@ -20,12 +20,33 @@ async def create(session: AsyncSession, *, company_id: uuid.UUID, **fields: Any)
 
 
 async def get(
-    session: AsyncSession, *, company_id: uuid.UUID, document_id: uuid.UUID
+    session: AsyncSession,
+    *,
+    company_id: uuid.UUID,
+    document_id: uuid.UUID,
+    for_update: bool = False,
 ) -> Document | None:
+    query = select(Document).where(Document.company_id == company_id, Document.id == document_id)
+    if for_update:
+        # Re-read the row after waiting for the lock (another transaction may have changed it).
+        query = query.with_for_update().execution_options(populate_existing=True)
+    return (await session.execute(query)).scalar_one_or_none()
+
+
+async def list_versions(
+    session: AsyncSession, *, company_id: uuid.UUID, doc_code: str
+) -> list[Document]:
+    """Every non-deleted version of one policy, newest first."""
     result = await session.execute(
-        select(Document).where(Document.company_id == company_id, Document.id == document_id)
+        select(Document)
+        .where(
+            Document.company_id == company_id,
+            Document.doc_code == doc_code,
+            Document.status != "deleted",
+        )
+        .order_by(Document.version_key.desc(), Document.created_at.desc())
     )
-    return result.scalar_one_or_none()
+    return list(result.scalars())
 
 
 async def get_active(

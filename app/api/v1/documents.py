@@ -1,4 +1,5 @@
-"""Policy documents: upload (async ingestion), list, details, chunks, download."""
+"""Policy documents: upload (async ingestion), list, details, versions, chunks, delete,
+download."""
 
 import uuid
 from datetime import date
@@ -135,6 +136,35 @@ async def list_chunks(
     return Page[ChunkOut](
         items=[ChunkOut.model_validate(c) for c in chunks], total=total, limit=limit, offset=offset
     )
+
+
+@router.get(
+    "/{document_id}/versions",
+    response_model=list[DocumentOut],
+    responses=_ERRORS,
+    summary="All versions of this policy (same doc_code), newest first",
+)
+async def list_versions(
+    document_id: uuid.UUID, admin: HrAdminDep, db: TenantDb
+) -> list[DocumentOut]:
+    versions = await document_service.list_versions(db, admin, document_id)
+    return [DocumentOut.model_validate(d) for d in versions]
+
+
+@router.delete(
+    "/{document_id}",
+    status_code=status.HTTP_204_NO_CONTENT,
+    responses=_ERRORS,
+    summary="Delete a document version; its text leaves search immediately",
+    description=(
+        "Soft delete: the version is marked `deleted` and its chunks are removed in one "
+        "transaction. Deleting the active version does not restore an older one. "
+        "Returns 409 while the document is still processing."
+    ),
+)
+async def delete_document(document_id: uuid.UUID, admin: HrAdminDep, db: TenantDb) -> Response:
+    await document_service.delete_document(db, admin, document_id)
+    return Response(status_code=status.HTTP_204_NO_CONTENT)
 
 
 @router.get(

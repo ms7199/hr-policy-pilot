@@ -1,4 +1,4 @@
-"""Policy document uploads and reads.
+"""Policy document uploads, reads and deletes.
 
 Upload does the cheap checks up front (type, size, signature, duplicate, version) and
 queues the heavy work; `ingestion_service.run_job` does the parsing in the background.
@@ -10,7 +10,7 @@ import re
 import uuid
 import zipfile
 from dataclasses import dataclass
-from datetime import date
+from datetime import UTC, date, datetime
 from pathlib import PurePath
 from typing import Final
 
@@ -249,6 +249,59 @@ async def list_chunks(
         session, company_id=actor.company_id, document_id=document.id, limit=limit, offset=offset
     )
     return chunks, chunk_count
+
+
+async def list_versions(
+    session: AsyncSession, actor: CurrentUser, document_id: uuid.UUID
+) -> list[Document]:
+    """All versions of the same policy (same doc_code) as this document, newest first."""
+    document, _, _ = await get_document(session, actor, document_id)
+    return await document_repo.list_versions(
+        session, company_id=actor.company_id, doc_code=document.doc_code
+    )
+
+
+# ---------------------------------------------------------------------- delete
+async def delete_document(
+    session: AsyncSession, actor: CurrentUser, document_id: uuid.UUID
+) -> None:
+    """Soft-delete a document and remove its chunks from search, in one transaction.
+
+    Deleting the active version leaves the policy with no active version: the previous
+    version's chunks were removed when it was superseded, so it is not restored.
+    The original file is kept for the audit trail.
+    """
+    document = await document_repo.get(
+        session, company_id=actor.company_id, document_id=document_id, for_update=True
+    )
+    if document is None or document.status == "deleted":
+        raise NotFoundError("Document not found.")
+    if document.status == "processing":
+        raise ConflictError(
+            "This document is still being processed. Wait for it to finish, then delete it.",
+            details={"document_id": str(document.id), "status": document.status},
+        )
+
+    previous_status = document.status
+    document.status = "deleted"
+    document.deleted_at = datetime.now(UTC)
+    await chunk_repo.delete_for_document(
+        session, company_id=actor.company_id, document_id=document.id
+    )
+    await audit_repo.record(
+        session,
+        company_id=actor.company_id,
+        actor_id=actor.id,
+        action="document.delete",
+        entity_type="document",
+        entity_id=document.id,
+        details={
+            "doc_code": document.doc_code,
+            "version": document.version,
+            "previous_status": previous_status,
+        },
+    )
+    await session.commit()
 
 
 async def get_job(session: AsyncSession, actor: CurrentUser, job_id: uuid.UUID) -> IngestionJob:

@@ -46,7 +46,7 @@ This repo is the **API and AI pipeline**. The web app (React) lives in its own r
 | | Upload policies (PDF or Word, including scanned PDFs) | ✅ |
 | | Upload a newer version, which replaces the old one automatically | ✅ |
 | | See how each document was split into sections, and download originals | ✅ |
-| | Delete a policy and see its version history | 🔜 step 4 |
+| | Delete a policy and see its version history | ✅ |
 | **Employee** | Log in with an invite link and download current policies | ✅ |
 | | Ask questions and get answers with citations | 🔜 steps 5–6 |
 | | Check leave balance and apply for leave (asks for confirmation first) | 🔜 step 9 |
@@ -321,6 +321,8 @@ All endpoints are under `/api/v1`. Full request and response details are at `/do
 | GET | `/documents` | HR | List documents |
 | GET | `/documents/{id}` | HR | Details, chunk count and latest job |
 | GET | `/documents/{id}/chunks` | HR | How the document was split |
+| GET | `/documents/{id}/versions` | HR | Every version of the same policy, newest first |
+| DELETE | `/documents/{id}` | HR | Delete a version; its text leaves search immediately |
 | GET | `/documents/{id}/download` | logged in | Original file (employees: active versions only) |
 | GET | `/jobs/{id}` | HR | Processing status: queued → running → succeeded / failed |
 
@@ -360,7 +362,7 @@ Everything is free or open source. The whole project costs **$0** to run.
 - A test fails if the database models and the migrations drift apart.
 - **Clean layers:** routes → services → repositories → database. Only repositories write SQL.
 - **Swappable components:** the LLM, embedder, reranker, parser and file storage each sit behind an interface.
-- **Pinned everything:** base image digest, `uv.lock`, the pgvector version, tool versions.
+- **Pinned everything:** base image digest, `uv.lock`, the pgvector version, Hugging Face model commits (prod refuses `main`), tool versions.
 - **Two database roles:** an owner role for migrations and a limited app role that can't bypass Row-Level Security.
 - **Config from environment variables only,** checked at startup. Secrets are never committed.
 
@@ -452,7 +454,7 @@ India, the UK and the UAE. It has no real people or companies.
 - [x] **1. Test dataset:** fictional company, 14 policy files, 73 questions with answers
 - [x] **2. Database and accounts:** schema, Row-Level Security, signup / login, invites, employee management
 - [x] **3. Ingestion:** upload, Docling + OCR, section chunking, country tags, BGE-M3 embeddings, automatic version replace
-- [ ] **4. Delete and version history** for documents
+- [x] **4. Delete and version history** for documents (delete removes the text from search in one transaction)
 - [ ] **5. Search:** hybrid (keyword + vector) with reranking, measured on the 73 questions
 - [ ] **6. Answers:** LLM answers with citations and a "contact HR" fallback
 - [ ] **7. Evaluation:** test against the question set and improve the weakest stage

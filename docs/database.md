@@ -153,6 +153,16 @@ id, company_id, actor_id, action (`document.upload`, `document.replace`, `docume
 
 Search sees exactly one version at all times.
 
+## Deleting a document version
+
+`DELETE /api/v1/documents/{id}` is a soft delete, in **one transaction**:
+
+1. Lock the document row (`SELECT … FOR UPDATE`), so it can't race a version swap.
+2. Refuse with 409 if it is still `processing`; the background job would otherwise activate it afterwards.
+3. Set `status = 'deleted'` and `deleted_at`, delete its chunks, write a `document.delete` audit row.
+
+Deleting the **active** version leaves the policy with no active version. The previous version is not restored, because its chunks were removed when it was superseded and would need re-processing. HR uploads a version again instead (the file-hash check ignores deleted rows, so the same file is accepted). The original file stays in storage for the audit trail.
+
 ## Not in the MVP
 
 Conversation history tables, a separate `users` table (until SSO), `query_logs` partitioning.

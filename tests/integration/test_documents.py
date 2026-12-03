@@ -137,6 +137,132 @@ async def test_older_version_and_duplicate_file_are_rejected(
     assert "already uploaded" in same_file.json()["message"]
 
 
+async def test_versions_list_shows_every_version_newest_first(
+    client: AsyncClient, acme: Account
+) -> None:
+    ids = {}
+    for version, days in (("1.0", 10), ("1.9", 11), ("1.10", 12)):
+        body = (
+            await upload(
+                client, acme, f"AC-HR-002_Leave_Policy_v{version}.docx", make_docx(el_days=days)
+            )
+        ).json()
+        ids[version] = body["document"]["id"]
+    await upload(client, acme, "AC-HR-009_Other_Policy_v1.docx", make_docx(el_days=1))
+
+    response = await client.get(f"/api/v1/documents/{ids['1.0']}/versions", headers=acme.headers)
+    assert response.status_code == 200, response.text
+    versions = response.json()
+    # 1.10 is newer than 1.9 (numeric ordering), and other policies are not included.
+    assert [(v["version"], v["status"]) for v in versions] == [
+        ("1.10", "active"),
+        ("1.9", "superseded"),
+        ("1.0", "superseded"),
+    ]
+
+
+async def test_delete_active_version_removes_it_from_search(
+    client: AsyncClient, acme: Account, owner_engine: AsyncEngine
+) -> None:
+    old = (
+        await upload(client, acme, "AC-HR-002_Leave_Policy_v2.1.docx", make_docx(el_days=15))
+    ).json()
+    content = make_docx(el_days=18)
+    new = (await upload(client, acme, "AC-HR-002_Leave_Policy_v3.0.docx", content)).json()
+    new_id = new["document"]["id"]
+
+    response = await client.delete(f"/api/v1/documents/{new_id}", headers=acme.headers)
+    assert response.status_code == 204, response.text
+
+    # Its text is gone from the database, and nothing else was restored in its place.
+    async with owner_engine.connect() as conn:
+        assert (await conn.execute(text("SELECT count(*) FROM chunks"))).scalar_one() == 0
+        row = (
+            await conn.execute(
+                text("SELECT status, deleted_at FROM documents WHERE id = :id"), {"id": new_id}
+            )
+        ).one()
+        audit = (
+            await conn.execute(
+                text("SELECT details FROM audit_logs WHERE action = 'document.delete'")
+            )
+        ).scalar_one()
+    assert row.status == "deleted"
+    assert row.deleted_at is not None
+    assert audit == {"doc_code": "AC-HR-002", "version": "3.0", "previous_status": "active"}
+
+    # Hidden from every read; deleting twice is a 404.
+    for path in (
+        f"/api/v1/documents/{new_id}",
+        f"/api/v1/documents/{new_id}/chunks",
+        f"/api/v1/documents/{new_id}/versions",
+        f"/api/v1/documents/{new_id}/download",
+    ):
+        assert (await client.get(path, headers=acme.headers)).status_code == 404, path
+    assert (
+        await client.delete(f"/api/v1/documents/{new_id}", headers=acme.headers)
+    ).status_code == 404
+    listed = (await client.get("/api/v1/documents", headers=acme.headers)).json()["items"]
+    assert [(d["version"], d["status"]) for d in listed] == [("2.1", "superseded")]
+    versions = (
+        await client.get(
+            f"/api/v1/documents/{old['document']['id']}/versions", headers=acme.headers
+        )
+    ).json()
+    assert [v["version"] for v in versions] == ["2.1"]
+
+    # The same file can be uploaded again and becomes the active version.
+    again = await upload(client, acme, "AC-HR-002_Leave_Policy_v3.0.docx", content)
+    assert again.status_code == 202, again.text
+    detail = (
+        await client.get(
+            f"/api/v1/documents/{again.json()['document']['id']}", headers=acme.headers
+        )
+    ).json()
+    assert detail["status"] == "active"
+    assert detail["chunk_count"] > 0
+
+
+async def test_delete_superseded_version_keeps_active_one(
+    client: AsyncClient, acme: Account
+) -> None:
+    old = (
+        await upload(client, acme, "AC-HR-002_Leave_Policy_v2.1.docx", make_docx(el_days=15))
+    ).json()
+    new = (
+        await upload(client, acme, "AC-HR-002_Leave_Policy_v3.0.docx", make_docx(el_days=18))
+    ).json()
+
+    response = await client.delete(
+        f"/api/v1/documents/{old['document']['id']}", headers=acme.headers
+    )
+    assert response.status_code == 204
+
+    detail = (
+        await client.get(f"/api/v1/documents/{new['document']['id']}", headers=acme.headers)
+    ).json()
+    assert detail["status"] == "active"
+    assert detail["chunk_count"] > 0
+
+
+async def test_delete_is_refused_while_processing(
+    client: AsyncClient, acme: Account, owner_engine: AsyncEngine
+) -> None:
+    body = (await upload(client, acme, "AC-HR-1_Policy_v1.docx", make_docx(el_days=1))).json()
+    doc_id = body["document"]["id"]
+    async with owner_engine.begin() as conn:
+        await conn.execute(
+            text("UPDATE documents SET status = 'processing' WHERE id = :id"), {"id": doc_id}
+        )
+
+    response = await client.delete(f"/api/v1/documents/{doc_id}", headers=acme.headers)
+    assert response.status_code == 409
+    assert response.json()["details"]["status"] == "processing"
+    detail = (await client.get(f"/api/v1/documents/{doc_id}", headers=acme.headers)).json()
+    assert detail["status"] == "processing"
+    assert detail["chunk_count"] > 0
+
+
 async def test_upload_validation(client: AsyncClient, acme: Account) -> None:
     fake_pdf = await client.post(
         "/api/v1/documents",
@@ -182,6 +308,15 @@ async def test_permissions_and_downloads(client: AsyncClient, acme: Account) -> 
     ).status_code == 403
     assert (await client.get("/api/v1/documents", headers=worker.headers)).status_code == 403
 
+    hr_doc = (await upload(client, acme, "AC-HR-3_Policy_v1.docx", make_docx(el_days=3))).json()
+    hr_doc_id = hr_doc["document"]["id"]
+    assert (
+        await client.delete(f"/api/v1/documents/{hr_doc_id}", headers=worker.headers)
+    ).status_code == 403
+    assert (
+        await client.get(f"/api/v1/documents/{hr_doc_id}/versions", headers=worker.headers)
+    ).status_code == 403
+
     old = (await upload(client, acme, "AC-HR-2_Leave_v1.docx", make_docx(el_days=10))).json()
     new = (await upload(client, acme, "AC-HR-2_Leave_v2.docx", make_docx(el_days=12))).json()
 
@@ -212,10 +347,17 @@ async def test_documents_are_isolated_between_companies(
     for path in (
         f"/api/v1/documents/{doc_id}",
         f"/api/v1/documents/{doc_id}/chunks",
+        f"/api/v1/documents/{doc_id}/versions",
         f"/api/v1/documents/{doc_id}/download",
         f"/api/v1/jobs/{job_id}",
     ):
         assert (await client.get(path, headers=globex.headers)).status_code == 404, path
+    # Another company can't delete it either, and it stays intact.
+    assert (
+        await client.delete(f"/api/v1/documents/{doc_id}", headers=globex.headers)
+    ).status_code == 404
+    detail = (await client.get(f"/api/v1/documents/{doc_id}", headers=acme.headers)).json()
+    assert detail["status"] == "active"
     assert (await client.get("/api/v1/documents", headers=globex.headers)).json()["total"] == 0
     # Same doc_code and same file in another company is fine: tenants are independent.
     again = await upload(client, globex, "AC-HR-1_Policy_v1.docx", make_docx(el_days=1))
