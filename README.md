@@ -48,7 +48,7 @@ This repo is the **API and AI pipeline**. The web app (React) lives in its own r
 | | See how each document was split into sections, and download originals | ✅ |
 | | Delete a policy and see its version history | ✅ |
 | **Employee** | Log in with an invite link and download current policies | ✅ |
-| | Ask questions and get answers with citations | 🔜 steps 5–6 |
+| | Ask questions and get answers with citations, or a "contact HR" reply when the policies don't cover it | ✅ |
 | | Check leave balance and apply for leave (asks for confirmation first) | 🔜 step 9 |
 
 **Country-aware answers:** Zentrova, the demo company, has offices in India, the UK and the UAE.
@@ -324,6 +324,8 @@ All endpoints are under `/api/v1`. Full request and response details are at `/do
 | GET | `/documents/{id}/versions` | HR | Every version of the same policy, newest first |
 | DELETE | `/documents/{id}` | HR | Delete a version; its text leaves search immediately |
 | GET | `/documents/{id}/download` | logged in | Original file (employees: active versions only) |
+| POST | `/search` | HR | Test retrieval: the passages a question finds, with scores |
+| POST | `/chat` | logged in | Ask a question: answer with citations, or a "contact HR" fallback |
 | GET | `/jobs/{id}` | HR | Processing status: queued → running → succeeded / failed |
 
 Errors always have the same shape: `{"code": ..., "message": ..., "request_id": ...}`.
@@ -455,8 +457,8 @@ India, the UK and the UAE. It has no real people or companies.
 - [x] **2. Database and accounts:** schema, Row-Level Security, signup / login, invites, employee management
 - [x] **3. Ingestion:** upload, Docling + OCR, section chunking, country tags, BGE-M3 embeddings, automatic version replace
 - [x] **4. Delete and version history** for documents (delete removes the text from search in one transaction)
-- [ ] **5. Search:** hybrid (keyword + vector) with reranking, measured on the 73 questions
-- [ ] **6. Answers:** LLM answers with citations and a "contact HR" fallback
+- [x] **5. Search:** hybrid (keyword + vector) with reranking, measured on the 73 questions (`make eval-retrieval`, results in `docs/eval-history.md`)
+- [x] **6. Answers:** LLM answers with citations and a "contact HR" fallback (answer-quality eval still to do)
 - [ ] **7. Evaluation:** test against the question set and improve the weakest stage
 - [ ] **8. Deployment:** Hugging Face Spaces + Supabase, React frontend on Vercel
 - [ ] **9. Leave agent:** check balance and apply for leave, with explicit confirmation

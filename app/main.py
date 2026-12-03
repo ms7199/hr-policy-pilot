@@ -21,10 +21,21 @@ from app.core.ml import ModelRegistry
 from app.core.rate_limit import RateLimitExceeded, limiter, rate_limit_exceeded_handler
 from app.db.repositories import job_repo
 from app.db.session import create_engine, create_session_factory
+from app.llm.base import LLMError, LLMProvider
+from app.llm.factory import create_llm
 from app.services.ingestion_service import IngestionContext
 from app.storage import create_storage
 
 log = get_logger(__name__)
+
+
+def _create_llm(settings: Settings) -> LLMProvider | None:
+    """No key in development: the app still starts; /chat answers 503 until one is set."""
+    try:
+        return create_llm(settings)
+    except LLMError as exc:
+        log.warning("llm_unavailable", reason=str(exc))
+        return None
 
 
 async def _recover_interrupted_jobs(app: FastAPI) -> None:
@@ -59,6 +70,7 @@ def create_app(settings: Settings | None = None, *, models: ModelRegistry | None
             models=app.state.models,
             lock=asyncio.Lock(),
         )
+        app.state.llm = _create_llm(settings)
         await _recover_interrupted_jobs(app)
         if settings.preload_models:
             await app.state.models.preload()
@@ -66,6 +78,8 @@ def create_app(settings: Settings | None = None, *, models: ModelRegistry | None
         try:
             yield
         finally:
+            if app.state.llm is not None:
+                await app.state.llm.aclose()
             await engine.dispose()
             log.info("shutdown")
 

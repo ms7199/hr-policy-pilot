@@ -99,6 +99,9 @@ async def retrieve(
         session, company_id=company_id, chunk_ids=[hit.chunk_id for hit in fused]
     )
     candidates = [to_retrieved(*rows[hit.chunk_id], hit) for hit in fused if hit.chunk_id in rows]
+    # Reranking is seconds of CPU work: end the read-only transaction first so the DB
+    # connection goes back to the pool instead of idling (the next query rebinds the tenant).
+    await session.commit()
 
     started = time.perf_counter()
     reranker = await models.reranker()

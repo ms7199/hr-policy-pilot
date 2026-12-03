@@ -70,7 +70,7 @@ Kubernetes, Terraform, microservices, Kafka/RabbitMQ, Redis, Prometheus/Grafana,
 7. Test against the question set and fix the weakest stage
 8. Only then agent features such as leave application
 
-Current stage: steps 0, 2, 3 and 4 done (step 4 = version replace in ingestion + `DELETE /documents/{id}` soft delete + `GET /documents/{id}/versions`; see `docs/database.md`). Step 2 = full schema (all tables for steps 2–7) + RLS + auth: company signup, login (JWT), invites, employee management + CSV import, `make seed` demo data. Step 3 = upload API (202 + background job), Docling parse/OCR, section chunking, country tags, BGE-M3 embeddings, `make ingest`. 85 backend tests passing. Frontend (separate repo `policypilot-web`, built ahead of step 6): home page, sign-in (login, signup, accept-invite, demo login, app shell, profile) and the HR Employees section done. Next: step 5 retrieval (the web app's documents section still needs delete + versions UI). Two repos (backend here, frontend in `policypilot-web`), committed locally; not on GitHub yet.
+Current stage: steps 0, 2–6 done (step 4 = version replace in ingestion + `DELETE /documents/{id}` soft delete + `GET /documents/{id}/versions`; see `docs/database.md`). Step 2 = full schema (all tables for steps 2–7) + RLS + auth: company signup, login (JWT), invites, employee management + CSV import, `make seed` demo data. Step 3 = upload API (202 + background job), Docling parse/OCR, section chunking, country tags, BGE-M3 embeddings, `make ingest`. Step 5 = `app/services/retrieval_service.py` (keyword OR-tsquery + pgvector HNSW with iterative scan, filtered by company/active/country -> RRF -> cross-encoder rerank -> threshold) + HR `POST /search` + `make eval-retrieval`. Step 6 = `POST /chat` (`app/services/chat_service.py`): no passage above threshold -> HR fallback without an LLM call; Groq via httpx (`app/llm/`), prompt `app/llm/prompts/answer_v1.md`, JSON reply validated, citations must match passage labels; every question logged in `query_logs`. 121 backend tests passing. Frontend (separate repo `policypilot-web`, built ahead of step 6): home page, sign-in (login, signup, accept-invite, demo login, app shell, profile) and the HR Employees section done. Next: step 7 (answer-quality eval `make eval`, fix the weakest stage); web app chat + search pages. Two repos (backend here, frontend in `policypilot-web`), committed locally; not on GitHub yet.
 
 Dev Mac: Intel x86_64, 16 GB RAM, Docker Desktop. Its CLI lives in `~/.docker/bin`; the Makefile finds it even when it isn't on PATH. Heavy ML deps (docling, torch CPU, sentence-transformers) are added in step 3, not before.
 
@@ -159,7 +159,8 @@ All run inside Docker (`make help` lists them). API on http://localhost:8000 (`/
 - Dependencies: edit `pyproject.toml`, then regenerate the lock inside Docker:
   `docker run --rm -v "$PWD":/work -w /work ghcr.io/astral-sh/uv:0.13.8-python3.12-trixie-slim uv lock`, then `make up` (rebuilds AND restarts; `make build` alone leaves the running container on the old image)
 - Pre-commit (on the Mac, via uv): `uvx pre-commit install`
-- Planned: `make ingest` (step 3), `make eval-retrieval` (step 5, in CI), `make eval` (step 6)
+- `make eval-retrieval`: score retrieval stages on the test questions (needs `make ingest`; `ARGS="--no-rerank"`, `--candidates N`, `--record "note"` appends to `docs/eval-history.md`)
+- Planned: `make eval` (answer quality, step 7), `make eval-retrieval` in CI
 
 Gotchas:
 - Keep `.env` values free of inline `# comments`: `docker run --env-file` and some hosts treat them as part of the value.

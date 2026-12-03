@@ -59,6 +59,11 @@ class Settings(BaseSettings):
     groq_model: str = "llama-3.3-70b-versatile"
     llm_timeout_seconds: float = Field(default=30.0, gt=0)
     llm_max_retries: int = Field(default=3, ge=0)
+    llm_retry_backoff_seconds: float = Field(default=1.0, ge=0)
+    llm_max_backoff_seconds: float = Field(default=8.0, ge=0)
+    llm_temperature: float = Field(default=0.0, ge=0, le=2)
+    llm_max_output_tokens: int = Field(default=700, ge=50)
+    groq_base_url: str = "https://api.groq.com/openai/v1"
 
     # ---------- Local models ----------
     embedding_model: str = "BAAI/bge-m3"

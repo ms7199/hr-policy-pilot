@@ -15,12 +15,17 @@ from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from sqlalchemy.ext.asyncio import AsyncEngine, AsyncSession, async_sessionmaker
 
 from app.core.config import Settings
-from app.core.exceptions import AuthenticationError, PermissionDeniedError
+from app.core.exceptions import (
+    AuthenticationError,
+    PermissionDeniedError,
+    ServiceUnavailableError,
+)
 from app.core.ml import ModelRegistry
 from app.core.principal import CurrentUser
 from app.core.security import TokenClaims, decode_access_token, to_role
 from app.db.repositories import employee_repo
 from app.db.tenant import bind_company
+from app.llm.base import LLMProvider
 from app.services.ingestion_service import IngestionContext
 from app.storage import FileStorage
 
@@ -128,4 +133,14 @@ def get_models(request: Request) -> ModelRegistry:
 
 StorageDep = Annotated[FileStorage, Depends(get_storage)]
 ModelsDep = Annotated[ModelRegistry, Depends(get_models)]
+
+
+def get_llm(request: Request) -> LLMProvider:
+    llm: LLMProvider | None = request.app.state.llm
+    if llm is None:
+        raise ServiceUnavailableError("The answer service is not configured (no LLM API key).")
+    return llm
+
+
+LLMDep = Annotated[LLMProvider, Depends(get_llm)]
 IngestionDep = Annotated[IngestionContext, Depends(get_ingestion_context)]
