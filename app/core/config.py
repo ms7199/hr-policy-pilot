@@ -64,6 +64,8 @@ class Settings(BaseSettings):
     llm_temperature: float = Field(default=0.0, ge=0, le=2)
     llm_max_output_tokens: int = Field(default=700, ge=50)
     groq_base_url: str = "https://api.groq.com/openai/v1"
+    # /health/llm makes a real call; reuse its result for this long
+    llm_health_cache_seconds: float = Field(default=60.0, ge=0)
 
     # ---------- Local models ----------
     embedding_model: str = "BAAI/bge-m3"
@@ -87,9 +89,12 @@ class Settings(BaseSettings):
     keyword_top_k: int = Field(default=30, ge=1)
     vector_top_k: int = Field(default=30, ge=1)
     rrf_k: int = Field(default=60, ge=1)
-    rerank_candidates: int = Field(default=40, ge=1)
+    # Eval (docs/eval-history.md): fused hit@5 is 98%, so 10 candidates lose nothing and
+    # cut reranker CPU time 4x versus 40
+    rerank_candidates: int = Field(default=10, ge=1)
     rerank_top_n: int = Field(default=6, ge=1)
-    rerank_threshold: float = Field(default=0.3, ge=0, le=1)
+    # 0.2: keeps 61/65 answerable, rejects 5/5 unanswerable (0.3 kept only 57/65)
+    rerank_threshold: float = Field(default=0.2, ge=0, le=1)
     # HNSW candidate list size per vector search (pgvector default 40); higher = better recall
     hnsw_ef_search: int = Field(default=100, ge=1, le=1000)
     max_query_chars: int = Field(default=500, ge=10)

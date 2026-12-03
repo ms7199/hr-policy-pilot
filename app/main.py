@@ -24,6 +24,7 @@ from app.db.session import create_engine, create_session_factory
 from app.llm.base import LLMError, LLMProvider
 from app.llm.factory import create_llm
 from app.services.ingestion_service import IngestionContext
+from app.services.llm_health_service import LLMHealthChecker
 from app.storage import create_storage
 
 log = get_logger(__name__)
@@ -71,6 +72,7 @@ def create_app(settings: Settings | None = None, *, models: ModelRegistry | None
             lock=asyncio.Lock(),
         )
         app.state.llm = _create_llm(settings)
+        app.state.llm_health = LLMHealthChecker(cache_seconds=settings.llm_health_cache_seconds)
         await _recover_interrupted_jobs(app)
         if settings.preload_models:
             await app.state.models.preload()
